@@ -5,12 +5,12 @@
   "catalogs": {
     "micro_wake_word": {
       "label": "microWakeWord",
-      "count": 1000,
+      "count": 1001,
       "url_field": "url"
     },
     "open_wake_word": {
       "label": "openWakeWord",
-      "count": 172,
+      "count": 173,
       "url_field": "bundle_url",
       "requires": [
         "dual_model"
@@ -18,7 +18,7 @@
     },
     "nano_wake_word": {
       "label": "NanoWakeWord",
-      "count": 138,
+      "count": 139,
       "url_field": "bundle_url",
       "requires": [
         "nano_model"
@@ -26,7 +26,7 @@
     },
     "dual_wake_word": {
       "label": "Dual Wake Word",
-      "count": 172,
+      "count": 173,
       "url_field": "bundle_url",
       "requires": [
         "dual_model"
@@ -34,7 +34,7 @@
     },
     "wake_boundary": {
       "label": "Wake Boundary",
-      "count": 93,
+      "count": 94,
       "url_field": "bundle_url",
       "requires": [
         "wake_boundary_available"
@@ -42,7 +42,7 @@
     },
     "wake_word_bundle": {
       "label": "Wake Word Bundle",
-      "count": 172,
+      "count": 173,
       "url_field": "bundle_url"
     }
   },
@@ -90,10 +90,10 @@
     {
       "key": "microWakeWordsV9",
       "label": "microWakeWordsV9",
-      "count": 93
+      "count": 94
     }
   ],
-  "count": 1000,
+  "count": 1001,
   "entries": [
     {
       "id": "microWakeWordsV1:achim",
@@ -30834,6 +30834,85 @@
       "wake_sliding_window": 5,
       "close_miss_threshold": 0.79,
       "calibration_recall": 0.98044,
+      "calibration_false_accepts_per_hour": 0.0,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    {
+      "id": "microWakeWordsV9:zimzalabim",
+      "source": "microWakeWordsV9",
+      "source_label": "microWakeWordsV9",
+      "slug": "zimzalabim",
+      "name": "zimzalabim",
+      "label": "Zimzalabim",
+      "path": "microWakeWordsV9/zimzalabim.wake-bundle.json",
+      "url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.wake-bundle.json",
+      "download_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.wake-bundle.json",
+      "dual_model": true,
+      "nano_model": true,
+      "available_engines": [
+        "micro_wake_word",
+        "open_wake_word",
+        "nano_wake_word"
+      ],
+      "supported_detector_modes": [
+        "mww",
+        "oww",
+        "nww",
+        "mww_oww",
+        "mww_nww"
+      ],
+      "bundle_path": "microWakeWordsV9/zimzalabim.wake-bundle.json",
+      "bundle_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.wake-bundle.json",
+      "model_path": "microWakeWordsV9/zimzalabim.tflite",
+      "model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.tflite",
+      "esphome_path": "microWakeWordsV9/zimzalabim.esphome.json",
+      "esphome_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.esphome.json",
+      "openwakeword_model_path": "microWakeWordsV9/zimzalabim.oww.onnx",
+      "openwakeword_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.oww.onnx",
+      "nanowakeword_architectures": [
+        "cnn",
+        "gru"
+      ],
+      "nanowakeword_default_architecture": "cnn",
+      "nanowakeword_model_paths": {
+        "cnn": "microWakeWordsV9/zimzalabim.nww.cnn.onnx",
+        "gru": "microWakeWordsV9/zimzalabim.nww.gru.onnx"
+      },
+      "nanowakeword_model_urls": {
+        "cnn": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.nww.cnn.onnx",
+        "gru": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.nww.gru.onnx"
+      },
+      "openwakeword_threshold": 0.5,
+      "openwakeword_patience": 2,
+      "openwakeword_confirmation_threshold": 0.96,
+      "openwakeword_confirmation_patience": 2,
+      "nanowakeword_thresholds": {
+        "cnn": 0.99,
+        "gru": 0.98
+      },
+      "nanowakeword_patience": {
+        "cnn": 2,
+        "gru": 2
+      },
+      "wake_boundary_available": true,
+      "wake_boundary_model_path": "microWakeWordsV9/zimzalabim.boundary.tflite",
+      "wake_boundary_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV9/zimzalabim.boundary.tflite",
+      "wake_boundary_threshold": 0.95,
+      "wake_boundary_search_before_ms": 700,
+      "wake_boundary_search_after_ms": 120,
+      "wake_boundary_endpoint_offset_ms": 0,
+      "author": "Tater Totterson",
+      "model_format": "tflite_stream_state_internal_quant",
+      "quantization": "int8",
+      "sample_rate": 16000,
+      "version": 2,
+      "trained_languages": [
+        "en"
+      ],
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 5,
+      "close_miss_threshold": 0.78,
+      "calibration_recall": 0.99048,
       "calibration_false_accepts_per_hour": 0.0,
       "minimum_esphome_version": "2024.7.0"
     },
