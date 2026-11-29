@@ -75,6 +75,8 @@ New jobs default to hybrid TTS with **Piper, Qwen, and Pocket** and a balanced
 English voice mix of **50% children, 10% teenagers, and 40% adults**. Qwen and
 Pocket clone the child/teen reference voices. `MWW_TTS_MODE` and
 `MWW_CHILD_VOICE_MIX` remain configurable for deliberate comparison runs.
+Stopping a job preserves its workspace and leaves the request eligible for
+recovery, without reporting an intentional cancellation as a training failure.
 
 ## Package Details
 

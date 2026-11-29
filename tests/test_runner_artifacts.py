@@ -1,6 +1,10 @@
 import hashlib
 import json
+import os
+import signal
+import subprocess
 import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,6 +19,45 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class RunnerArtifactTests(unittest.TestCase):
+    def test_intentional_stop_does_not_report_training_failure(self) -> None:
+        runner = (REPO_ROOT / "scripts/train_issue_wake_word.sh").read_text()
+        start = runner.index("\non_exit() {")
+        end = runner.index('\nif [[ -z "${GITHUB_EVENT_PATH', start)
+        handlers = runner[start:end]
+        cases = [(signal.SIGINT, 130), (signal.SIGTERM, 143), (signal.SIGHUP, 129), (None, 7)]
+        for signum, expected in cases:
+            with self.subTest(signal=signum), tempfile.TemporaryDirectory() as temporary:
+                directory = Path(temporary)
+                ready, failure = directory / "ready", directory / "failure"
+                fixture = directory / "cancel.sh"
+                fixture.write_text(
+                    'REPORT_FAILURE=1; CURRENT_STAGE=test; SAFE_WORD=test; ISSUE_NUMBER=447\n'
+                    'mark_failed() { printf "%s\\n" "$1" > "$TEST_FAILURE"; }\n'
+                    + handlers + '\nprintf ready > "$TEST_READY"\n'
+                    + ('exit 7\n' if signum is None else 'while :; do sleep .05; done\n')
+                )
+                proc = subprocess.Popen(
+                    ["/bin/bash", str(fixture)], start_new_session=True,
+                    env={**os.environ, "TEST_READY": str(ready), "TEST_FAILURE": str(failure)},
+                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                )
+                try:
+                    deadline = time.monotonic() + 3
+                    while not ready.exists() and proc.poll() is None and time.monotonic() < deadline:
+                        time.sleep(.01)
+                    self.assertTrue(ready.exists())
+                    if signum is not None:
+                        proc.send_signal(signum)
+                    self.assertEqual(proc.wait(timeout=3), expected)
+                    self.assertEqual(failure.exists(), signum is None)
+                finally:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    proc.wait(timeout=3)
+                    proc.stderr.close()
+
     def test_manifest_lists_esphome_companion_without_duplicate_entry(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

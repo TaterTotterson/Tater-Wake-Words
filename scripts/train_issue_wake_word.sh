@@ -148,8 +148,9 @@ on_exit() {
   exit "$rc"
 }
 trap on_exit EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM
+trap 'REPORT_FAILURE=0; exit 130' INT
+trap 'REPORT_FAILURE=0; exit 143' TERM
+trap 'REPORT_FAILURE=0; exit 129' HUP
 
 if [[ -z "${GITHUB_EVENT_PATH:-}" || ! -f "${GITHUB_EVENT_PATH:-}" ]]; then
   echo "GITHUB_EVENT_PATH is required."
