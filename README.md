@@ -74,10 +74,14 @@ and wake-boundary TFLite to `microWakeWordsV10`. It then updates the catalog
 manifest, comments with all artifact links, and closes the issue. Issue
 processing is handled by the independent watcher on the training Mac.
 
-New jobs default to hybrid TTS with **Piper, Qwen, and Pocket** and a balanced
-English voice mix of **50% children, 10% teenagers, and 40% adults**. Qwen and
-Pocket clone the child/teen reference voices. `MWW_TTS_MODE` and
-`MWW_CHILD_VOICE_MIX` remain configurable for deliberate comparison runs.
+New jobs default to lightweight **Piper + Pocket** TTS (`MWW_TTS_MODE=piper_pocket`)
+and a balanced English voice mix of **50% children, 10% teenagers, and 40% adults**.
+Pocket clones the child/teen reference voices and contributes adult clones; Piper
+adds adult voices. This mode never loads or falls back to Qwen. Use
+`MWW_TTS_MODE=hybrid` for all three providers, or `piper` for the legacy adult-only
+route. `MWW_CHILD_VOICE_MIX` remains configurable for comparison runs. Running
+watchers pick up a changed mode after they are restarted; in-flight jobs keep
+their existing mode.
 Stopping a job preserves its workspace and leaves the request eligible for
 recovery, without reporting an intentional cancellation as a training failure.
 

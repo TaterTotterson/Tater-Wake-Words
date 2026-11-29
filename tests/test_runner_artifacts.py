@@ -428,7 +428,7 @@ PY
         self.assertNotIn("group: tater-wake-word-training", workflow)
         self.assertIn("timeout-minutes: 360", workflow)
         self.assertIn('git -C "$trainer_dir" merge --ff-only FETCH_HEAD', runner)
-        self.assertIn('MWW_TTS_MODE="${MWW_TTS_MODE:-hybrid}"', runner)
+        self.assertIn('MWW_TTS_MODE="${MWW_TTS_MODE:-piper_pocket}"', runner)
         self.assertIn('MWW_CHILD_VOICE_MIX="${MWW_CHILD_VOICE_MIX:-balanced}"', runner)
         self.assertIn(
             'trainer_data_dir="${TATER_WAKE_DATA_DIR:-$trainer_dir}"', runner
