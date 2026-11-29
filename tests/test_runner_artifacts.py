@@ -327,7 +327,7 @@ class RunnerArtifactTests(unittest.TestCase):
         self.assertEqual(damaged_entries, [])
         self.assertEqual(legacy_v9_entries, [])
 
-    def test_watcher_worker_publishes_complete_bundle_package_to_v9(self) -> None:
+    def test_watcher_worker_publishes_complete_bundle_package_to_v10(self) -> None:
         runner = (REPO_ROOT / "scripts" / "train_issue_wake_word.sh").read_text(
             encoding="utf-8"
         )
@@ -347,10 +347,10 @@ class RunnerArtifactTests(unittest.TestCase):
             REPO_ROOT / "scripts" / "train_nanowakeword_companion.py"
         ).read_text(encoding="utf-8")
 
-        self.assertIn('CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV9}"', runner)
+        self.assertIn('CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV10}"', runner)
         # The Actions workflow is an unused manual fallback. Keep its package
         # destination aligned with the production watcher.
-        self.assertIn("CATALOG_DIR: microWakeWordsV9", workflow)
+        self.assertIn("CATALOG_DIR: microWakeWordsV10", workflow)
         self.assertIn('run-name: "mww #${{ inputs.issue_number', workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("types: [opened, edited, reopened]", workflow)
@@ -359,8 +359,8 @@ class RunnerArtifactTests(unittest.TestCase):
         self.assertNotIn("group: tater-wake-word-training", workflow)
         self.assertIn("timeout-minutes: 360", workflow)
         self.assertIn('git -C "$trainer_dir" merge --ff-only FETCH_HEAD', runner)
-        self.assertIn("MWW_TTS_MODE=piper", runner)
-        self.assertNotIn("MWW_TTS_MODE=hybrid", runner)
+        self.assertIn('MWW_TTS_MODE="${MWW_TTS_MODE:-hybrid}"', runner)
+        self.assertIn('MWW_CHILD_VOICE_MIX="${MWW_CHILD_VOICE_MIX:-balanced}"', runner)
         self.assertIn(
             'trainer_data_dir="${TATER_WAKE_DATA_DIR:-$trainer_dir}"', runner
         )
