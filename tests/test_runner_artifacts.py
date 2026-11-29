@@ -19,6 +19,32 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 class RunnerArtifactTests(unittest.TestCase):
+    def test_external_caches_preserve_login_locations_and_explicit_credentials(self):
+        runner = (REPO_ROOT / "scripts/train_issue_wake_word.sh").read_text()
+        function = runner[runner.index("\nprepare_external_storage() {"):runner.index("\nensure_label() {")]
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            base = {key: value for key, value in os.environ.items() if key not in {"HF_HOME", "HF_TOKEN_PATH", "HF_TOKEN", "XDG_CACHE_HOME"}}
+            cases = [
+                ({"HF_HOME": str(directory / "existing-account")}, str(directory / "existing-account/token")),
+                ({"XDG_CACHE_HOME": str(directory / "original-cache")}, str(directory / "original-cache/huggingface/token")),
+                ({"HF_TOKEN_PATH": str(directory / "explicit-token")}, str(directory / "explicit-token")),
+                ({"HF_TOKEN": "fake-test-credential"}, None),
+                ({}, str(Path.home() / ".cache/huggingface/token")),
+            ]
+            for override, expected in cases:
+                with self.subTest(override=list(override)):
+                    command = function + '\nprepare_external_storage\n' + '''"$TEST_PYTHON" - <<'PY'
+import json, os
+print(json.dumps({'token_path':os.environ.get('HF_TOKEN_PATH'), 'hf_home':os.environ['HF_HOME']}))
+PY
+'''
+                    result = subprocess.run(["/bin/bash", "-c", command], text=True, capture_output=True, check=True,
+                        env={**base, **override, "EXTERNAL_ROOT": str(directory), "DEFAULT_TMP_ROOT": str(directory / "external-cache"), "TEST_PYTHON": __import__('sys').executable})
+                    exported = json.loads(result.stdout)
+                    self.assertEqual(exported["token_path"], expected)
+                    self.assertEqual(exported["hf_home"], str(directory / "external-cache/cache/huggingface"))
+
     def test_intentional_stop_does_not_report_training_failure(self) -> None:
         runner = (REPO_ROOT / "scripts/train_issue_wake_word.sh").read_text()
         start = runner.index("\non_exit() {")

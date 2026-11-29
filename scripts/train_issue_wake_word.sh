@@ -57,6 +57,13 @@ prepare_external_storage() {
     exit 1
   fi
 
+  # HF_HOME controls credentials as well as downloads. Keep the existing login
+  # path before redirecting either cache, without copying or logging its token.
+  if [[ -z "${HF_TOKEN:-}" && -z "${HF_TOKEN_PATH:-}" ]]; then
+    local hf_login_home="${HF_HOME:-${XDG_CACHE_HOME:-${HOME}/.cache}/huggingface}"
+    export HF_TOKEN_PATH="$hf_login_home/token"
+  fi
+
   mkdir -p \
     "$DEFAULT_TMP_ROOT/tmp" \
     "$DEFAULT_TMP_ROOT/outputs" \

@@ -81,6 +81,15 @@ Pocket clone the child/teen reference voices. `MWW_TTS_MODE` and
 Stopping a job preserves its workspace and leaves the request eligible for
 recovery, without reporting an intentional cancellation as a training failure.
 
+Pocket reference cloning requires accepting the conditions for
+[`kyutai/pocket-tts`](https://huggingface.co/kyutai/pocket-tts) and logging in to
+Hugging Face on each training Mac. The trainer's **Start → Open Pocket agreement**
+setup dialog handles browser sign-in and downloads; headless users can also run
+`tts-envs/pocket/bin/hf auth login` from the trainer data folder.
+The runner preserves the login location when moving
+model caches to external storage. Explicit `HF_TOKEN` and `HF_TOKEN_PATH`
+settings remain supported.
+
 ## Package Details
 
 V9 and V10 packages contain:
