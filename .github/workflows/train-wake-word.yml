@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 360
     env:
       CATALOG_DIR: microWakeWordsV10
-      MWW_TTS_MODE: piper_pocket
+      MWW_TTS_MODE: hybrid
       MWW_CHILD_VOICE_MIX: balanced
       GH_TOKEN: ${{ github.token }}
       GITHUB_TOKEN: ${{ github.token }}

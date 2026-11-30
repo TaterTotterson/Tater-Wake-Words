@@ -281,7 +281,7 @@ mkdir -p "$trainer_data_dir" "$trainer_support_dir" "$(dirname "$qa_venv_dir")"
 log "Training '$RAW_PHRASE' as '$SAFE_WORD' with $trainer_dir"
 log "Using external temp root: $DEFAULT_TMP_ROOT"
 log "Using persistent trainer data: $trainer_data_dir"
-case "${MWW_TTS_MODE:-piper_pocket}" in
+case "${MWW_TTS_MODE:-hybrid}" in
   piper_pocket) log "Using lightweight TTS: Piper + Pocket cloning (no Qwen)" ;;
   hybrid) log "Using hybrid TTS: Piper + Qwen + Pocket" ;;
   *) log "Using ${MWW_TTS_MODE} TTS" ;;
@@ -290,7 +290,7 @@ log "Child voice mix: ${MWW_CHILD_VOICE_MIX:-balanced}"
 CURRENT_STAGE="training the microWakeWord and wake-boundary models"
 (
   cd "$trainer_dir"
-  MWW_TTS_MODE="${MWW_TTS_MODE:-piper_pocket}" \
+  MWW_TTS_MODE="${MWW_TTS_MODE:-hybrid}" \
     MWW_CHILD_VOICE_MIX="${MWW_CHILD_VOICE_MIX:-balanced}" \
     MWW_ARTIFACT_SLUG="$SAFE_WORD" \
     WAKEWORD_TRAINER_SUPPORT_DIR="$trainer_support_dir" \
