@@ -1,0 +1,187 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey marcus",
+  "key": "hey_marcus",
+  "created_at": "2026-11-30T12:30:04.831930+00:00",
+  "updated_at": "2026-11-30T15:08:27.996279+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "hey marcus",
+    "label": "Hey Marcus",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/Tater-Wake-Words",
+    "model": "hey_marcus.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 5,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 5,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.965583,
+      "false_accepts_per_hour": 0.0,
+      "ambient_hours": 9.670378,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40910,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": null,
+      "near_miss_tracks": 0,
+      "generated_at": "2026-11-30T12:30:04.372986+00:00"
+    },
+    "model_sha256": "0d085999f2311783b22fc7d18c91ef66ae35a0c49edf680efd385a5754500d3e",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_marcus",
+    "phrase": "hey marcus",
+    "created_at": "2026-11-30T12:30:10.381381+00:00",
+    "synced_at": "2026-11-30T12:47:34.591659+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_marcus.oww.onnx",
+        "sha256": "ea09ef7aec3a25dc1062053b54388f1d6a894ee94cef13031d3fa3106612a4ef",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.74,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.97,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_marcus",
+        "phrase": "hey marcus",
+        "created_at": "2026-11-30T12:49:26.907655+00:00",
+        "synced_at": "2026-11-30T13:50:12.731123+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_marcus.nww.cnn.onnx",
+        "model_sha256": "90d231a46c98d6e806250455202ef716fd96c8f05094927a30a07a69a50e8f0e",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.98,
+          "negative_rate": 0.026,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_marcus",
+        "phrase": "hey marcus",
+        "created_at": "2026-11-30T13:50:15.366902+00:00",
+        "synced_at": "2026-11-30T15:08:27.954683+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.92,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.954,
+          "negative_rate": 0.034,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_marcus.nww.gru.onnx",
+        "model_sha256": "81a6cdc1f14594ed0209f9eee8c32e4d9d9f444450c81f72a7b7d4bc7675fb0d",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_marcus.boundary.tflite",
+    "model_sha256": "a0cb8e98b1c4b642ae8799ac6d3843154360718e471b9b1baeafd303a366c741",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.77,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.975043,
+      "false_accepts_per_hour": 1.654522,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
