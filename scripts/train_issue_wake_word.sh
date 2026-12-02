@@ -37,10 +37,23 @@ parse_request_event() {
   rm -f "$request_env"
 }
 
+defer_request() {
+  REPORT_FAILURE=0
+  log "$*; keeping issue #$ISSUE_NUMBER queued for the next poll"
+  exit "$PUBLISH_DEFERRED_EXIT"
+}
+
 refresh_request_from_github() {
-  local live_event
+  local live_event lookup_rc=0
   live_event="$(mktemp "$BOOTSTRAP_TMPDIR/tater-wake-event.XXXXXX")"
-  gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}" > "$live_event"
+  python3 scripts/github_api.py "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}" > "$live_event" || lookup_rc=$?
+  if [[ $lookup_rc -ne 0 ]]; then
+    rm -f "$live_event"
+    case "$lookup_rc" in
+      129|130|143) REPORT_FAILURE=0; exit "$lookup_rc" ;;
+    esac
+    defer_request "GitHub issue lookup is unavailable; check network/account access if it persists"
+  fi
   parse_request_event "$live_event"
   rm -f "$live_event"
 }
@@ -215,8 +228,12 @@ fi
 if git -C "$trainer_dir" remote get-url origin >/dev/null 2>&1; then
   CURRENT_STAGE="refreshing the trainer checkout"
   log "Refreshing the external macOS trainer checkout"
-  git -C "$trainer_dir" fetch --quiet origin main
-  git -C "$trainer_dir" merge --ff-only FETCH_HEAD
+  if ! git -C "$trainer_dir" fetch --quiet origin main; then
+    defer_request "Could not fetch the trainer update from GitHub"
+  fi
+  if ! git -C "$trainer_dir" merge --ff-only FETCH_HEAD; then
+    defer_request "Trainer update needs attention; its local files were preserved"
+  fi
 fi
 
 # The event payload may be hours old after runner downtime. Re-read the issue
