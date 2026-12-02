@@ -85,6 +85,17 @@ their existing mode.
 Stopping a job preserves its workspace and leaves the request eligible for
 recovery, without reporting an intentional cancellation as a training failure.
 
+Temporary GitHub issue-lookup errors (including HTTP 504) retry up to four times
+with backoff. If GitHub remains unavailable, the job is deferred to a later poll
+without adding `mww-failed`. Trainer checkout/update failures also preserve the
+request and local files. Actual request-validation and training failures retain
+their existing handling.
+
+The standalone watchers refresh this catalog checkout before each new word, so
+updates to its job scripts apply on the next job without restarting the watcher.
+Changes to the already-running watcher process or its environment still require
+a restart; an in-flight training job continues using its loaded code.
+
 Pocket reference cloning requires accepting the conditions for
 [`kyutai/pocket-tts`](https://huggingface.co/kyutai/pocket-tts) and logging in to
 Hugging Face on each training Mac. The trainer's **Start → Open Pocket agreement**
