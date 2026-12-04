@@ -1,0 +1,187 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "Ciao Pino",
+  "key": "ciao_pino",
+  "created_at": "2026-12-03T21:13:54.272575+00:00",
+  "updated_at": "2026-12-04T00:59:10.740730+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Ciao Pino",
+    "label": "Ciao Pino",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/Tater-Wake-Words",
+    "model": "ciao_pino.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 5,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 5,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.96806,
+      "false_accepts_per_hour": 0.0,
+      "ambient_hours": 9.670378,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 41640,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": null,
+      "near_miss_tracks": 0,
+      "generated_at": "2026-12-03T21:13:53.780949+00:00"
+    },
+    "model_sha256": "61cdc6228288a357131c7bed4d3665ad664c841ba55595b78b22450ac401c59d",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "ciao_pino",
+    "phrase": "Ciao Pino",
+    "created_at": "2026-12-03T21:14:01.327686+00:00",
+    "synced_at": "2026-12-03T22:25:24.493191+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "ciao_pino.oww.onnx",
+        "sha256": "9fcd8657d20047c33b83b230137d239de0ec9c6672a15b0ab8c16b8f5115c954",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.96,
+    "recommended_patience": 3,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "ciao_pino",
+        "phrase": "Ciao Pino",
+        "created_at": "2026-12-03T22:27:15.475014+00:00",
+        "synced_at": "2026-12-03T23:39:17.967823+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "ciao_pino.nww.cnn.onnx",
+        "model_sha256": "4088c8cf0e06814edb68149db3cf04ed64ef9785011af87aea0de155fe1e7de4",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.98,
+          "negative_rate": 0.016,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "ciao_pino",
+        "phrase": "Ciao Pino",
+        "created_at": "2026-12-03T23:39:20.474414+00:00",
+        "synced_at": "2026-12-04T00:59:10.697948+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.972,
+          "negative_rate": 0.004,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "ciao_pino.nww.gru.onnx",
+        "model_sha256": "421b5ffe664473597de9cadcbc5b83a20e2fd374dcd4c171465eed0033b2b807",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "ciao_pino.boundary.tflite",
+    "model_sha256": "9e7bb07268db9c15518aa6f5d463c46e09505c8084195bca42cdc2a6fce9d192",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.7,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.966354,
+      "false_accepts_per_hour": 1.861337,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
