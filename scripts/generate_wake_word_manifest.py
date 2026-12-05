@@ -107,7 +107,7 @@ def bundle_model_fields(bundle_path: Path) -> dict[str, Any]:
     schema_version = bundle.get("schema_version")
     if (
         schema_version not in {3, 4}
-        or (bundle_path.parent.name == "microWakeWordsV9" and schema_version != 4)
+        or (bundle_path.parent.name in {"microWakeWordsV9", "microWakeWordsV11"} and schema_version != 4)
         or bundle.get("type") != "tater_wake_word_bundle"
         or str(bundle.get("key") or slug) != slug
         or not micro
@@ -252,6 +252,34 @@ def bundle_model_fields(bundle_path: Path) -> dict[str, Any]:
                 ),
             }
         )
+    if "wake_verifier" in bundle:
+        verifier = bundle["wake_verifier"]
+        if not isinstance(verifier, dict):
+            return {}
+        verifier_path = _verified_adjacent_artifact(
+            bundle_path, verifier,
+            filename_key="model", sha256_key="model_sha256", size_key="model_size_bytes",
+        )
+        if (verifier_path is None or verifier_path.name != f"{slug}.verifier.json"
+                or not 0 < verifier_path.stat().st_size <= 32 * 1024):
+            return {}
+        profile = load_json(verifier_path)
+        acoustic_hash = str(verifier.get("acoustic_sha256") or "")
+        if (verifier.get("type") != "phone_path_verifier"
+                or verifier.get("version") != 1
+                or verifier.get("recommended_mode") not in {"observe", "enforce"}
+                or verifier.get("detector_sha256") != micro["model_sha256"]
+                or not re.fullmatch(r"[a-f0-9]{64}", acoustic_hash)
+                or any(profile.get(key) != verifier.get(key) for key in (
+                    "type", "version", "detector_sha256", "acoustic_sha256", "recommended_mode",
+                ))):
+            return {}
+        fields.update(
+            wake_verifier_available=True,
+            wake_verifier_model_path=verifier_path.relative_to(REPO_ROOT).as_posix(),
+            wake_verifier_model_url=raw_url(verifier_path),
+            wake_verifier_recommended_mode=verifier["recommended_mode"],
+        )
     return fields
 
 
@@ -322,7 +350,7 @@ def build_entries() -> list[dict[str, Any]]:
         source_label = source_key
         seen_slugs: set[str] = set()
         for json_path in sorted(source_dir.glob("*.json")):
-            if json_path.name.endswith((".esphome.json", ".oww.json", ".wake-bundle.json")):
+            if json_path.name.endswith((".esphome.json", ".oww.json", ".wake-bundle.json", ".verifier.json")):
                 continue
             model_path = json_path.with_suffix(".tflite")
             if not model_path.is_file():

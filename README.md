@@ -70,7 +70,7 @@ Only issues whose title starts with `mww:` are handled by automation.
 
 When the Apple trainer watcher completes successfully, it adds the canonical
 bundle, ESPHome MWW JSON, MWW TFLite, OWW ONNX, NWW CNN ONNX, NWW GRU ONNX,
-and wake-boundary TFLite to `microWakeWordsV10`. It then updates the catalog
+and wake-boundary TFLite to `microWakeWordsV11`. It then updates the catalog
 manifest, comments with all artifact links, and closes the issue. Issue
 processing is handled by the independent watcher on the training Mac.
 
@@ -107,7 +107,7 @@ settings remain supported.
 
 ## Package Details
 
-V9 and V10 packages contain:
+V9 through V11 packages contain:
 
 - `.wake-bundle.json` schema-v4 Tater metadata for MWW, OWW, NWW-CNN, NWW-GRU, and wake-boundary models
 - `.esphome.json` ESPHome-compatible microWakeWord metadata
@@ -118,15 +118,18 @@ V9 and V10 packages contain:
 - `.boundary.tflite` per-word wake-end boundary models shared by every Tater detector mode
 - `wake_word_manifest.json` for bundle and engine catalog discovery
 
+V11 packages also include the optional `.verifier.json` profile when the bundle
+references one. The catalog verifies the profile against the detector checksum.
+
 The same bundle supplies MWW, OWW, NWW-CNN, NWW-GRU, MWW+OWW, or MWW+NWW
 according to the selected detector mode and satellite support.
 
 The catalog manifest exposes verified views for **microWakeWord**,
 **openWakeWord**, **NanoWakeWord** (CNN and GRU), **Dual Wake Word**,
-**Wake Boundary**, and **Wake Word Bundle**. V9 and V10 entries are listed only after
+**Wake Boundary**, and **Wake Word Bundle**. V9 through V11 entries are listed only after
 the bundle and all five model files pass filename, size, and SHA-256 validation.
 
-New issue-generated wake words are added to `microWakeWordsV10`. Versions 1–9
+New issue-generated wake words are added to `microWakeWordsV11`. Versions 1–10
 remain available in their original formats for existing installations; V8 keeps
 the earlier schema-v3 bundle layout without a wake-boundary model. The V1–V3
 folders come from the original Tater wake-word collection.

@@ -25,7 +25,7 @@ jobs:
     runs-on: [self-hosted, macOS, ARM64, tater-wake-words]
     timeout-minutes: 360
     env:
-      CATALOG_DIR: microWakeWordsV10
+      CATALOG_DIR: microWakeWordsV11
       MWW_TTS_MODE: hybrid
       MWW_CHILD_VOICE_MIX: balanced
       GH_TOKEN: ${{ github.token }}

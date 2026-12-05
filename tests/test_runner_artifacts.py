@@ -396,7 +396,55 @@ PY
         self.assertEqual(damaged_entries, [])
         self.assertEqual(legacy_v9_entries, [])
 
-    def test_watcher_worker_publishes_complete_bundle_package_to_v10(self) -> None:
+    def test_v11_validates_the_optional_verifier_against_its_detector(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = root / "microWakeWordsV11"
+            catalog.mkdir()
+            bundle_path = catalog / "wake.wake-bundle.json"
+
+            def artifact(suffix, content, *, model=True):
+                path = catalog / f"wake{suffix}"
+                path.write_bytes(content)
+                return {
+                    "model" if model else "file": path.name,
+                    "model_sha256" if model else "sha256": hashlib.sha256(content).hexdigest(),
+                    "model_size_bytes" if model else "size_bytes": len(content),
+                }
+
+            micro = artifact(".tflite", b"micro")
+            bundle = {
+                "schema_version": 4, "type": "tater_wake_word_bundle", "key": "wake",
+                "micro_wake_word": micro,
+                "open_wake_word": {"artifacts": {"onnx": artifact(".oww.onnx", b"oww", model=False)}},
+                "nano_wake_word": {"variants": {
+                    arch: {"architecture": arch, **artifact(f".nww.{arch}.onnx", arch.encode())}
+                    for arch in ("cnn", "gru")
+                }},
+                "wake_boundary": {"type": "wake_word_end", **artifact(".boundary.tflite", b"boundary")},
+            }
+            (catalog / "wake.esphome.json").write_text(json.dumps({"type": "micro", "model": "wake.tflite"}))
+            bundle_path.write_text(json.dumps(bundle))
+            with patch.object(manifest, "REPO_ROOT", root):
+                self.assertTrue(manifest.bundle_model_fields(bundle_path))
+                profile = {
+                    "type": "phone_path_verifier", "version": 1,
+                    "detector_sha256": micro["model_sha256"],
+                    "acoustic_sha256": "a" * 64, "recommended_mode": "observe",
+                }
+                bundle["wake_verifier"] = {**profile, **artifact(".verifier.json", json.dumps(profile).encode())}
+                bundle_path.write_text(json.dumps(bundle))
+                fields = manifest.bundle_model_fields(bundle_path)
+                self.assertEqual(fields["wake_verifier_model_path"], "microWakeWordsV11/wake.verifier.json")
+                self.assertEqual(manifest.build_manifest()["entries"][0]["wake_verifier_recommended_mode"], "observe")
+                (catalog / "wake.verifier.json").unlink()
+                self.assertEqual(manifest.build_entries(), [])
+                profile["detector_sha256"] = "b" * 64
+                bundle["wake_verifier"] = {**profile, **artifact(".verifier.json", json.dumps(profile).encode())}
+                bundle_path.write_text(json.dumps(bundle))
+                self.assertEqual(manifest.build_entries(), [])
+
+    def test_watcher_worker_publishes_complete_bundle_package_to_v11(self) -> None:
         runner = (REPO_ROOT / "scripts" / "train_issue_wake_word.sh").read_text(
             encoding="utf-8"
         )
@@ -416,10 +464,10 @@ PY
             REPO_ROOT / "scripts" / "train_nanowakeword_companion.py"
         ).read_text(encoding="utf-8")
 
-        self.assertIn('CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV10}"', runner)
+        self.assertIn('CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV11}"', runner)
         # The Actions workflow is an unused manual fallback. Keep its package
         # destination aligned with the production watcher.
-        self.assertIn("CATALOG_DIR: microWakeWordsV10", workflow)
+        self.assertIn("CATALOG_DIR: microWakeWordsV11", workflow)
         self.assertIn('run-name: "mww #${{ inputs.issue_number', workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("types: [opened, edited, reopened]", workflow)

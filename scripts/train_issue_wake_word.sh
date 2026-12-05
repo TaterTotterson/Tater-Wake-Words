@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV10}"
+CATALOG_DIR="${CATALOG_DIR:-microWakeWordsV11}"
 LABEL_PROCESSING="${LABEL_PROCESSING:-mww-processing}"
 LABEL_DONE="${LABEL_DONE:-mww-added}"
 LABEL_FAILED="${LABEL_FAILED:-mww-failed}"
@@ -258,6 +258,7 @@ nww_cnn_onnx_path="$CATALOG_DIR/$SAFE_WORD.nww.cnn.onnx"
 nww_gru_onnx_path="$CATALOG_DIR/$SAFE_WORD.nww.gru.onnx"
 boundary_tflite_path="$CATALOG_DIR/$SAFE_WORD.boundary.tflite"
 bundle_path="$CATALOG_DIR/$SAFE_WORD.wake-bundle.json"
+verifier_path="$CATALOG_DIR/$SAFE_WORD.verifier.json"
 
 if [[ -f "$bundle_path" && -f "$esphome_json_path" && -f "$tflite_path" && \
       -f "$oww_onnx_path" && -f "$nww_cnn_onnx_path" && -f "$nww_gru_onnx_path" && \
@@ -394,6 +395,7 @@ for artifact in \
   fi
 done
 
+CURRENT_STAGE="assembling the wake-word package"
 cp "$output_dir/$SAFE_WORD.esphome.json" "$esphome_json_path"
 cp "$output_dir/$SAFE_WORD.tflite" "$tflite_path"
 cp "$output_dir/$SAFE_WORD.oww.onnx" "$oww_onnx_path"
@@ -401,6 +403,14 @@ cp "$output_dir/$SAFE_WORD.nww.cnn.onnx" "$nww_cnn_onnx_path"
 cp "$output_dir/$SAFE_WORD.nww.gru.onnx" "$nww_gru_onnx_path"
 cp "$output_dir/$SAFE_WORD.boundary.tflite" "$boundary_tflite_path"
 cp "$output_dir/$SAFE_WORD.wake-bundle.json" "$bundle_path"
+package_files=(
+  "$esphome_json_path" "$tflite_path" "$oww_onnx_path" "$nww_cnn_onnx_path"
+  "$nww_gru_onnx_path" "$boundary_tflite_path" "$bundle_path"
+)
+if python3 -c 'import json, sys; sys.exit("wake_verifier" not in json.load(open(sys.argv[1])))' "$bundle_path"; then
+  cp "$output_dir/$SAFE_WORD.verifier.json" "$verifier_path"
+  package_files+=("$verifier_path")
+fi
 
 CURRENT_STAGE="validating the complete wake-word package"
 if ! bundle_package_valid "$bundle_path"; then
@@ -410,15 +420,7 @@ fi
 
 python3 scripts/generate_wake_word_manifest.py
 
-git add \
-  "$esphome_json_path" \
-  "$tflite_path" \
-  "$oww_onnx_path" \
-  "$nww_cnn_onnx_path" \
-  "$nww_gru_onnx_path" \
-  "$boundary_tflite_path" \
-  "$bundle_path" \
-  wake_word_manifest.json
+git add -- "${package_files[@]}" wake_word_manifest.json
 if git diff --cached --quiet; then
   log "No catalog changes to commit."
 else
