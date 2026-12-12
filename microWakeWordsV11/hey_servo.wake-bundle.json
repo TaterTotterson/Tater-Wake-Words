@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey servo",
+  "key": "hey_servo",
+  "created_at": "2026-12-11T19:35:32.170725+00:00",
+  "updated_at": "2026-12-12T15:47:44.092575+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Hey Servo",
+    "label": "Hey Servo",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker.git",
+    "model": "hey_servo.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.98,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.98,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.81,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.95729,
+      "false_accepts_per_hour": 0.103408,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 41700,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.078125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-12T06:51:39.014966+00:00"
+    },
+    "model_sha256": "76b0a00bf979e1c2e0acd4f9724278d304548b0e16359a12a1ec6fc3d2f5c084",
+    "model_size_bytes": 137960
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_servo",
+    "phrase": "hey servo",
+    "created_at": "2026-12-12T07:14:01.757028+00:00",
+    "synced_at": "2026-12-12T07:18:56.486397+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_servo.oww.onnx",
+        "sha256": "3eedeb73c15673a9e3ffb7ee34c3f54ac6cf134646df56d98a118c6a89ef7f40",
+        "size_bytes": 415225
+      }
+    },
+    "recommended_threshold": 0.5,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.97,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_servo",
+        "phrase": "hey servo",
+        "created_at": "2026-12-12T07:19:08.147567+00:00",
+        "synced_at": "2026-12-12T11:07:58.391653+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 1,
+        "model": "hey_servo.nww.cnn.onnx",
+        "model_sha256": "cf77a90e659d829cc35b3d3b9997d6ca3648df7fd3d2264fdf43f9f2c9ba97c0",
+        "model_size_bytes": 1695950,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 3,
+        "quality_summary": {
+          "recall": 0.958,
+          "negative_rate": 0.052,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 1
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_servo",
+        "phrase": "hey servo",
+        "created_at": "2026-12-12T11:08:10.844178+00:00",
+        "synced_at": "2026-12-12T15:47:42.827416+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 1,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 4,
+        "quality_summary": {
+          "recall": 0.96,
+          "negative_rate": 0.042,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 1
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_servo.nww.gru.onnx",
+        "model_sha256": "201b765ac83446b58626bb0ee52b4c14e21a3e7167f9a3e1de0664efe4ad4ba8",
+        "model_size_bytes": 863535
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_servo.verifier.json",
+    "model_sha256": "729deebe3a797caff41ebaf3f3588fce94f01161702ec57738f0dc2bb541bfa9",
+    "model_size_bytes": 13792,
+    "detector_sha256": "76b0a00bf979e1c2e0acd4f9724278d304548b0e16359a12a1ec6fc3d2f5c084",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "enforce"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_servo.boundary.tflite",
+    "model_sha256": "fa1494b9b0088d15ff31b943c5ff83656130a01ba88599478834d89e887993a8",
+    "model_size_bytes": 137960,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.61,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.955612,
+      "false_accepts_per_hour": 4.239713,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
