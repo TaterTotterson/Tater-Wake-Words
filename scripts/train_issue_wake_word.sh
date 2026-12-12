@@ -135,6 +135,16 @@ comment_wake_word_links() {
     printf '%s\n' "- [NWW GRU ONNX model](${nww_gru_model_url})"
     printf '%s\n\n' "- [Wake-boundary TFLite model](${boundary_model_url})"
     printf "Use the wake bundle in Tater for MWW, OWW, NWW, or a supported dual-detector mode. The included wake-boundary model locates the acoustic end of the phrase in every detector mode. Use the ESPHome JSON only with ESPHome micro_wake_word.\n"
+    if [[ -f "$CATALOG_DIR/$SAFE_WORD.quality.json" ]]; then
+      python3 - "$CATALOG_DIR/$SAFE_WORD.wake-bundle.json" <<'PY' || true
+from pathlib import Path
+import sys
+
+from scripts.generate_wake_word_manifest import training_quality_markdown
+
+print(training_quality_markdown(Path(sys.argv[1]).resolve()), end="")
+PY
+    fi
   } > "$body_file"
   gh issue comment "$ISSUE_NUMBER" --body-file "$body_file" >/dev/null 2>&1 || true
   rm -f "$body_file"
@@ -410,6 +420,33 @@ package_files=(
 if python3 -c 'import json, sys; sys.exit("wake_verifier" not in json.load(open(sys.argv[1])))' "$bundle_path"; then
   cp "$output_dir/$SAFE_WORD.verifier.json" "$verifier_path"
   package_files+=("$verifier_path")
+fi
+
+if quality_path="$(python3 - "$trainer_dir" "$trainer_data_dir" "$output_dir" "$SAFE_WORD" "$RAW_PHRASE" <<'PY'
+from pathlib import Path
+import sys
+
+from scripts.generate_wake_word_manifest import write_training_quality
+
+trainer_dir, data_dir, trained_dir = map(Path, sys.argv[1:4])
+safe_word, phrase = sys.argv[4:]
+sys.path.insert(0, str(trainer_dir.resolve()))
+from training_summary import build_training_summary
+
+models = ("micro", "open", "nano_cnn", "nano_gru", "boundary")
+summary = build_training_summary(data_dir=data_dir, trained_dir=trained_dir, safe_word=safe_word,
+                                 phrase=phrase, selected_models=models, outcomes=dict.fromkeys(models, 0))
+path = write_training_quality(trained_dir / f"{safe_word}.wake-bundle.json", summary)
+if path is not None:
+    print(path)
+PY
+)"; then
+  report_path="$CATALOG_DIR/$SAFE_WORD.quality.json"
+  if [[ -n "$quality_path" ]] && cp "$quality_path" "$report_path"; then
+    package_files+=("$report_path")
+  fi
+else
+  log "Trainer quality report unavailable for $SAFE_WORD"
 fi
 
 CURRENT_STAGE="validating the complete wake-word package"
