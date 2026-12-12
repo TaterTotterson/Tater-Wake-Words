@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from html import escape
 import json
 import os
 import re
@@ -13,6 +14,16 @@ OUTPUT_PATH = REPO_ROOT / "wake_word_manifest.json"
 REPO_OWNER = os.environ.get("WAKE_WORD_REPO_OWNER", "TaterTotterson")
 REPO_NAME = os.environ.get("WAKE_WORD_REPO_NAME", "Tater-Wake-Words")
 REPO_REF = os.environ.get("WAKE_WORD_REPO_REF", "main")
+QUALITY_SUFFIX = ".quality.json"
+QUALITY_LABELS = {
+    "micro": "MicroWakeWord",
+    "open": "openWakeWord",
+    "nano_cnn": "NanoWakeWord CNN",
+    "nano_gru": "NanoWakeWord GRU",
+    "boundary": "Wake boundary",
+    "wake_verifier": "On-device wake verifier",
+}
+QUALITY_RATINGS = ("Excellent", "Good", "Needs attention", "Low quality", "Not evaluated", "Unavailable")
 
 
 def source_sort_key(path: Path) -> tuple[int, str]:
@@ -66,6 +77,102 @@ def file_sha256(path: Path) -> str:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def training_quality_path(bundle_path: Path) -> Path:
+    return bundle_path.with_name(bundle_path.name.removesuffix(".wake-bundle.json") + QUALITY_SUFFIX)
+
+
+def _public_quality_models(rows: Any) -> list[dict[str, Any]]:
+    models = {}
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        model_id = row.get("id")
+        rating = row.get("rating")
+        if not isinstance(model_id, str) or model_id not in QUALITY_LABELS or rating not in QUALITY_RATINGS:
+            continue
+        metrics = row.get("metrics")
+        public_metrics = []
+        for metric in metrics[:24] if isinstance(metrics, list) else []:
+            if not isinstance(metric, dict):
+                continue
+            label, value = metric.get("label"), metric.get("value")
+            if isinstance(label, str) and isinstance(value, str) and label.strip() and value.strip():
+                public_metrics.append({"label": " ".join(label.split())[:96], "value": " ".join(value.split())[:96]})
+        models[model_id] = {"id": model_id, "label": QUALITY_LABELS[model_id],
+                            "rating": rating, "metrics": public_metrics}
+    return [models[model_id] for model_id in QUALITY_LABELS if model_id in models]
+
+
+def write_training_quality(bundle_path: Path, summary: dict[str, Any]) -> Path | None:
+    """Export public Trainer results for the exact bundle that was validated."""
+    bundle = load_json(bundle_path)
+    if bundle.get("type") != "tater_wake_word_bundle":
+        return None
+    rows = list(summary["models"]) if isinstance(summary.get("models"), list) else []
+    if not rows:
+        return None
+    if "wake_verifier" not in bundle:
+        rows.append({"id": "wake_verifier", "rating": "Unavailable"})
+    elif isinstance(summary.get("wake_verifier"), dict):
+        rows.append(summary["wake_verifier"])
+    models = _public_quality_models(rows)
+    overall = summary.get("overall")
+    if overall not in QUALITY_RATINGS or not any(model["metrics"] for model in models):
+        return None
+
+    path = training_quality_path(bundle_path)
+    report = {
+        "schema_version": 1,
+        "source": "trainer_validation",
+        "bundle_sha256": file_sha256(bundle_path),
+        "overall": overall,
+        "models": models,
+    }
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+    return path
+
+
+def read_training_quality(bundle_path: Path) -> dict[str, Any]:
+    """Ignore absent, malformed, or stale reports without invalidating models."""
+    path = training_quality_path(bundle_path)
+    try:
+        if not 0 < path.stat().st_size <= 64 * 1024:
+            return {}
+        report = load_json(path)
+        if (set(report) != {"schema_version", "source", "bundle_sha256", "overall", "models"}
+                or report["schema_version"] != 1
+                or report["source"] != "trainer_validation"
+                or report["overall"] not in QUALITY_RATINGS
+                or not report["models"]
+                or _public_quality_models(report["models"]) != report["models"]
+                or report["bundle_sha256"] != file_sha256(bundle_path)):
+            return {}
+        return report
+    except OSError:
+        return {}
+
+
+def training_quality_markdown(bundle_path: Path) -> str:
+    report = read_training_quality(bundle_path)
+    if not report:
+        return ""
+
+    def cell(text: str) -> str:
+        return re.sub(r"([\\\x60*_{}\[\]()|])", r"\\\1", escape(text)).replace("@", "&#64;")
+
+    lines = [
+        "", "### Training results", "", f"Overall **{report['overall']}** · Trainer validation", "",
+        "| Model | Rating | Results |", "| --- | --- | --- |",
+    ]
+    for model in report["models"]:
+        details = " · ".join(cell(f"{metric['label']} {metric['value']}") for metric in model["metrics"][:4])
+        lines.append(f"| {model['label']} | {model['rating']} | {details or '—'} |")
+    lines.extend(("", f"[Full quality report]({raw_url(training_quality_path(bundle_path))})", ""))
+    return "\n" + "\n".join(lines)
 
 
 def _verified_adjacent_artifact(
@@ -280,6 +387,8 @@ def bundle_model_fields(bundle_path: Path) -> dict[str, Any]:
             wake_verifier_model_url=raw_url(verifier_path),
             wake_verifier_recommended_mode=verifier["recommended_mode"],
         )
+    if read_training_quality(bundle_path):
+        fields["quality_url"] = raw_url(training_quality_path(bundle_path))
     return fields
 
 

@@ -427,6 +427,22 @@ PY
             bundle_path.write_text(json.dumps(bundle))
             with patch.object(manifest, "REPO_ROOT", root):
                 self.assertTrue(manifest.bundle_model_fields(bundle_path))
+                self.assertNotIn("quality_url", manifest.build_manifest()["entries"][0])
+                self.assertEqual(manifest.training_quality_markdown(bundle_path), "")
+                report_path = manifest.write_training_quality(bundle_path, {
+                    "overall": "Good",
+                    "models": [{
+                        "id": "micro", "rating": "Good",
+                        "metrics": [{"label": "Recall", "value": "94.5%"}],
+                        "message": "A private diagnostic",
+                    }],
+                })
+                self.assertEqual(report_path, catalog / "wake.quality.json")
+                self.assertNotIn("private diagnostic", report_path.read_text())
+                self.assertTrue(manifest.build_manifest()["entries"][0]["quality_url"].endswith("/wake.quality.json"))
+                comment = manifest.training_quality_markdown(bundle_path)
+                self.assertIn("Recall 94.5%", comment)
+                self.assertIn("On-device wake verifier | Unavailable", comment)
                 profile = {
                     "type": "phone_path_verifier", "version": 1,
                     "detector_sha256": micro["model_sha256"],
@@ -436,6 +452,8 @@ PY
                 bundle_path.write_text(json.dumps(bundle))
                 fields = manifest.bundle_model_fields(bundle_path)
                 self.assertEqual(fields["wake_verifier_model_path"], "microWakeWordsV11/wake.verifier.json")
+                self.assertNotIn("quality_url", fields)
+                self.assertEqual(manifest.training_quality_markdown(bundle_path), "")
                 self.assertEqual(manifest.build_manifest()["entries"][0]["wake_verifier_recommended_mode"], "observe")
                 (catalog / "wake.verifier.json").unlink()
                 self.assertEqual(manifest.build_entries(), [])
