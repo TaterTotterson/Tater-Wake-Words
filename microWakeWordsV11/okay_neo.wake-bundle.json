@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "Okay Neo",
+  "key": "okay_neo",
+  "created_at": "2026-12-13T03:10:27.202929+00:00",
+  "updated_at": "2026-12-13T07:00:26.255233+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Okay Neo",
+    "label": "Okay Neo",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "okay_neo.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.974289,
+      "false_accepts_per_hour": 0.206816,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40410,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.01953125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-13T02:41:13.386005+00:00"
+    },
+    "model_sha256": "f4afbde32aa3177d62eb4697ab5fcd9ae52a601479f98c8373884f68762572db",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "okay_neo",
+    "phrase": "Okay Neo",
+    "created_at": "2026-12-13T03:31:32.270153+00:00",
+    "synced_at": "2026-12-13T04:24:57.648539+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "okay_neo.oww.onnx",
+        "sha256": "5004347ac67af4a14e34e80f17719adffb53b4c06f4ffad2f70aff9cc2e4c795",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.99,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "okay_neo",
+        "phrase": "Okay Neo",
+        "created_at": "2026-12-13T04:25:07.543379+00:00",
+        "synced_at": "2026-12-13T05:39:22.260402+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "okay_neo.nww.cnn.onnx",
+        "model_sha256": "e9def2592ec3c6a22c6a5c07114fded38e83c0a32a2df2ae46a44c9c8fad9fbd",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 1.0,
+          "negative_rate": 0.008,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "okay_neo",
+        "phrase": "Okay Neo",
+        "created_at": "2026-12-13T05:39:30.317313+00:00",
+        "synced_at": "2026-12-13T07:00:26.216107+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.99,
+          "negative_rate": 0.0,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "okay_neo.nww.gru.onnx",
+        "model_sha256": "711db0f979d620f9d939085294aa77faa0d16149f5dee7a277513b0e0cab2db1",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "okay_neo.verifier.json",
+    "model_sha256": "c6483a29ca4dbddd99a356121076c612c07d0ecfcb67b089a363749bae1329d2",
+    "model_size_bytes": 14740,
+    "detector_sha256": "f4afbde32aa3177d62eb4697ab5fcd9ae52a601479f98c8373884f68762572db",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "okay_neo.boundary.tflite",
+    "model_sha256": "2ee1f9a5f90fdec5b3ed647861b01f5e1f860c14b65e7049eeef778e0be74d81",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.69,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.964538,
+      "false_accepts_per_hour": 0.930669,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
