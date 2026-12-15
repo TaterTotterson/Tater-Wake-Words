@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "norbert",
+  "key": "norbert",
+  "created_at": "2026-12-15T03:41:05.059819+00:00",
+  "updated_at": "2026-12-15T11:28:44.937800+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Norbert",
+    "label": "Norbert",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker.git",
+    "model": "norbert.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.94,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.94,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.77,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.75,
+      "recall": 0.946231,
+      "false_accepts_per_hour": 0.517041,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40990,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.30078125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-15T02:35:02.498307+00:00"
+    },
+    "model_sha256": "bf1883f17eb206e32186a4a73e48dcf3883c214362e3f7773aa9427a654057b3",
+    "model_size_bytes": 137960
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "norbert",
+    "phrase": "norbert",
+    "created_at": "2026-12-15T03:41:14.126347+00:00",
+    "synced_at": "2026-12-15T04:21:02.737280+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "norbert.oww.onnx",
+        "sha256": "679db9c9450eaf5b1ac877a08eb7db900d5f75606323ab0bb3d627dec424aa4d",
+        "size_bytes": 415225
+      }
+    },
+    "recommended_threshold": 0.92,
+    "recommended_patience": 3,
+    "recommended_confirmation_threshold": 0.58,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": false,
+    "quality_status": "low_quality"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "norbert",
+        "phrase": "norbert",
+        "created_at": "2026-12-15T04:21:16.151750+00:00",
+        "synced_at": "2026-12-15T07:37:45.310532+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "norbert.nww.cnn.onnx",
+        "model_sha256": "11e5109d4c591c0a02fd5a411f7d6b33f8a9fd94ea61fb6f14b75b51fe6b50fe",
+        "model_size_bytes": 1695950,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.916,
+          "negative_rate": 0.064,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "norbert",
+        "phrase": "norbert",
+        "created_at": "2026-12-15T07:37:58.292299+00:00",
+        "synced_at": "2026-12-15T11:28:43.102312+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.9,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.926,
+          "negative_rate": 0.04,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "norbert.nww.gru.onnx",
+        "model_sha256": "5c4f5d923f0026de252aa31c52296eb5c0b5f261271b16e6fe766b4ceffb3725",
+        "model_size_bytes": 863535
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "norbert.verifier.json",
+    "model_sha256": "08e2308d15f439c6e5c0cb5f7239c5748e682a92c4bd4711e84db27774292b23",
+    "model_size_bytes": 10284,
+    "detector_sha256": "bf1883f17eb206e32186a4a73e48dcf3883c214362e3f7773aa9427a654057b3",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "norbert.boundary.tflite",
+    "model_sha256": "046f73d72a6a2446e1beba82c7c23bd669482bb13f8bbc1f0aade8ced3ec768c",
+    "model_size_bytes": 137960,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.61,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.96604,
+      "false_accepts_per_hour": 19.647449,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
