@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey pikachu",
+  "key": "hey_pikachu",
+  "created_at": "2026-12-16T12:56:04.592998+00:00",
+  "updated_at": "2026-12-16T16:59:29.249927+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "hey pikachu",
+    "label": "Hey Pikachu",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "hey_pikachu.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 4,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 4,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.965386,
+      "false_accepts_per_hour": 0.0,
+      "ambient_hours": 9.6704,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40070,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.22265625,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-16T12:25:20.888571+00:00"
+    },
+    "model_sha256": "398b2d6995f94161e6fc6669e04e6e42d4f21648db5e541e32775a6cb66534eb",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_pikachu",
+    "phrase": "hey pikachu",
+    "created_at": "2026-12-16T13:20:09.371025+00:00",
+    "synced_at": "2026-12-16T14:13:30.740740+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_pikachu.oww.onnx",
+        "sha256": "c95ae6dafeba18d55f325f458b86895ee6004dc7b3200b731e4d881e34d2127c",
+        "size_bytes": 513528
+      }
+    },
+    "recommended_threshold": 0.97,
+    "recommended_patience": 4,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_pikachu",
+        "phrase": "hey pikachu",
+        "created_at": "2026-12-16T14:13:40.304862+00:00",
+        "synced_at": "2026-12-16T15:35:39.328666+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_pikachu.nww.cnn.onnx",
+        "model_sha256": "2aab01cdfe43c1cb69a29dde2f31908030cd016d67dedf38447791a378596a36",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.9,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.928,
+          "negative_rate": 0.018,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_pikachu",
+        "phrase": "hey pikachu",
+        "created_at": "2026-12-16T15:35:47.211649+00:00",
+        "synced_at": "2026-12-16T16:59:29.206771+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.9,
+        "recommended_patience": 3,
+        "quality_summary": {
+          "recall": 0.954,
+          "negative_rate": 0.046,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_pikachu.nww.gru.onnx",
+        "model_sha256": "7e9711fc502d1e4a9601ac7933f232bbe7e11a32185eeed2f451b9ed6217b241",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_pikachu.verifier.json",
+    "model_sha256": "fe08bcef3fb9e1053740b661a0fad2097f689685111187130ea8e57bca42112a",
+    "model_size_bytes": 13718,
+    "detector_sha256": "398b2d6995f94161e6fc6669e04e6e42d4f21648db5e541e32775a6cb66534eb",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_pikachu.boundary.tflite",
+    "model_sha256": "d50a36f175b8f422b47ad45406b3bf860f043be25581bc88794819812cce0e42",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.61,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.96289,
+      "false_accepts_per_hour": 0.206815,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
