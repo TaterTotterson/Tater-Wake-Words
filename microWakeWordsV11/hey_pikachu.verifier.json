@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "type": "phone_path_verifier",
+  "wake_word": "hey pikachu",
+  "language": "en",
+  "detector_sha256": "398b2d6995f94161e6fc6669e04e6e42d4f21648db5e541e32775a6cb66534eb",
+  "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+  "sample_rate": 16000,
+  "window_samples": 24000,
+  "detector_policy": {
+    "threshold": 0.95,
+    "sliding_window": 4,
+    "environment": "balanced"
+  },
+  "decoder": [
+    {
+      "target": [
+        [
+          7,
+          5,
+          15,
+          0,
+          10,
+          30,
+          19,
+          20
+        ]
+      ],
+      "rivals": [
+        [
+          [
+            10,
+            5,
+            15,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            7,
+            32,
+            35,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            10,
+            5,
+            13,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            7,
+            28,
+            10,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            33,
+            5,
+            18,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            18,
+            20,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            30,
+            22,
+            5,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            35,
+            5,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            16,
+            15,
+            0,
+            10,
+            30,
+            19,
+            20
+          ]
+        ]
+      ],
+      "start_min": 10,
+      "start_max": 39,
+      "end_min": 35,
+      "end_max": 50,
+      "min_frames": 15,
+      "max_frames": 41,
+      "margin_mode": "sat1"
+    }
+  ],
+  "score_weights": [
+    -0.2872386744161636,
+    1.2074973544806151,
+    -2.3701397184863673,
+    7.112705476356173,
+    3.4262989088652582,
+    2.982192269946709,
+    0.3216052636820361,
+    -1.3390661719209669,
+    -0.09887157303828378,
+    0.35848314395644826,
+    0.3923676255689662,
+    -0.24293353815834662,
+    -2.910690045513772,
+    1.4941665901187506
+  ],
+  "score_bias": -7.9931109375273035,
+  "threshold": -3.8389257667189827,
+  "recommended_mode": "observe",
+  "validation": {
+    "threshold_calibration": {
+      "genuine_wakes": 306,
+      "genuine_wakes_kept": 299,
+      "false_wakes": 229,
+      "false_wakes_blocked": 55
+    },
+    "held_out": {
+      "genuine_wakes": 234,
+      "genuine_wakes_kept": 233,
+      "false_wakes": 248,
+      "false_wakes_blocked": 42
+    },
+    "room_noise": {
+      "threshold_calibration": {
+        "genuine_wakes": 206,
+        "genuine_wakes_kept": 199,
+        "false_wakes": 161,
+        "false_wakes_blocked": 40
+      },
+      "held_out": {
+        "genuine_wakes": 134,
+        "genuine_wakes_kept": 133,
+        "false_wakes": 134,
+        "false_wakes_blocked": 21
+      },
+      "fitting_genuine_wakes": 771,
+      "fitting_false_wakes": 1541,
+      "calibration_voices": 85,
+      "held_out_voices": 95,
+      "calibration_backgrounds": 102,
+      "held_out_backgrounds": 78,
+      "independent_rooms": true,
+      "genuine_recall_target": 0.9,
+      "false_block_target": 0.7,
+      "enforce_false_block_minimum": 0.3,
+      "enforcement_checks": {
+        "independent_rooms": true,
+        "calibration": false,
+        "held_out": false,
+        "young_children": true
+      },
+      "calibration_status": "tradeoff",
+      "fit_recipe": "conservative_refit",
+      "sound_alikes": {
+        "selection_genuine_recall_target": 0.95,
+        "selection_block_rate": 0.10256542699724518,
+        "threshold_calibration": {
+          "balanced_block_rate": 0.2695420110192837,
+          "phrases": {
+            "hawk pikachu": {
+              "blocked": 0,
+              "triggers": 9,
+              "voices": 3,
+              "rooms": 9,
+              "balanced_block_rate": 0.0
+            },
+            "cane pikachu": {
+              "blocked": 2,
+              "triggers": 13,
+              "voices": 4,
+              "rooms": 13,
+              "balanced_block_rate": 0.08333333333333333
+            },
+            "cape pikachu": {
+              "blocked": 1,
+              "triggers": 13,
+              "voices": 4,
+              "rooms": 13,
+              "balanced_block_rate": 0.125
+            },
+            "hare pikachu": {
+              "blocked": 2,
+              "triggers": 13,
+              "voices": 3,
+              "rooms": 13,
+              "balanced_block_rate": 0.13333333333333333
+            },
+            "day pikachu": {
+              "blocked": 7,
+              "triggers": 29,
+              "voices": 11,
+              "rooms": 29,
+              "balanced_block_rate": 0.16666666666666666
+            },
+            "away pikachu": {
+              "blocked": 2,
+              "triggers": 10,
+              "voices": 5,
+              "rooms": 10,
+              "balanced_block_rate": 0.2
+            },
+            "base pikachu": {
+              "blocked": 4,
+              "triggers": 13,
+              "voices": 4,
+              "rooms": 13,
+              "balanced_block_rate": 0.26666666666666666
+            },
+            "joy pikachu": {
+              "blocked": 8,
+              "triggers": 17,
+              "voices": 8,
+              "rooms": 17,
+              "balanced_block_rate": 0.38541666666666663
+            },
+            "two pikachu": {
+              "blocked": 4,
+              "triggers": 10,
+              "voices": 4,
+              "rooms": 10,
+              "balanced_block_rate": 0.41666666666666663
+            }
+          },
+          "evaluated_phrases": 11
+        },
+        "held_out": {
+          "balanced_block_rate": 0.21992394179894179,
+          "phrases": {
+            "gate pikachu": {
+              "blocked": 0,
+              "triggers": 21,
+              "voices": 7,
+              "rooms": 20,
+              "balanced_block_rate": 0.0
+            },
+            "hawk pikachu": {
+              "blocked": 1,
+              "triggers": 15,
+              "voices": 8,
+              "rooms": 15,
+              "balanced_block_rate": 0.0625
+            },
+            "cape pikachu": {
+              "blocked": 1,
+              "triggers": 15,
+              "voices": 7,
+              "rooms": 14,
+              "balanced_block_rate": 0.14285714285714285
+            },
+            "away pikachu": {
+              "blocked": 1,
+              "triggers": 7,
+              "voices": 6,
+              "rooms": 6,
+              "balanced_block_rate": 0.16666666666666666
+            },
+            "day pikachu": {
+              "blocked": 2,
+              "triggers": 11,
+              "voices": 9,
+              "rooms": 11,
+              "balanced_block_rate": 0.16666666666666666
+            },
+            "joy pikachu": {
+              "blocked": 1,
+              "triggers": 5,
+              "voices": 5,
+              "rooms": 5,
+              "balanced_block_rate": 0.2
+            },
+            "ray pikachu": {
+              "blocked": 1,
+              "triggers": 5,
+              "voices": 5,
+              "rooms": 5,
+              "balanced_block_rate": 0.2
+            },
+            "cane pikachu": {
+              "blocked": 2,
+              "triggers": 15,
+              "voices": 7,
+              "rooms": 12,
+              "balanced_block_rate": 0.21428571428571427
+            },
+            "base pikachu": {
+              "blocked": 3,
+              "triggers": 11,
+              "voices": 8,
+              "rooms": 11,
+              "balanced_block_rate": 0.3125
+            }
+          },
+          "evaluated_phrases": 12
+        }
+      },
+      "refit_selection": {
+        "baseline": {
+          "genuine_wakes": 36,
+          "genuine_wakes_kept": 36,
+          "false_wakes": 239,
+          "false_wakes_blocked": 28,
+          "noisier": {
+            "genuine_wakes": 14,
+            "genuine_wakes_kept": 14,
+            "false_wakes": 95,
+            "false_wakes_blocked": 7
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 144,
+            "false_wakes_blocked": 21
+          }
+        },
+        "conservative": {
+          "genuine_wakes": 36,
+          "genuine_wakes_kept": 36,
+          "false_wakes": 239,
+          "false_wakes_blocked": 42,
+          "noisier": {
+            "genuine_wakes": 14,
+            "genuine_wakes_kept": 14,
+            "false_wakes": 95,
+            "false_wakes_blocked": 9
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 144,
+            "false_wakes_blocked": 33
+          }
+        },
+        "paired": {
+          "genuine_wakes": 36,
+          "genuine_wakes_kept": 36,
+          "false_wakes": 239,
+          "false_wakes_blocked": 39,
+          "noisier": {
+            "genuine_wakes": 14,
+            "genuine_wakes_kept": 14,
+            "false_wakes": 95,
+            "false_wakes_blocked": 8
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 144,
+            "false_wakes_blocked": 31
+          }
+        }
+      },
+      "young_child_loud": {
+        "snr_db": 6,
+        "threshold_calibration": {
+          "genuine_wakes": 32,
+          "genuine_wakes_kept": 29,
+          "false_wakes": 28,
+          "false_wakes_blocked": 5
+        },
+        "held_out": {
+          "genuine_wakes": 18,
+          "genuine_wakes_kept": 18,
+          "false_wakes": 10,
+          "false_wakes_blocked": 0
+        },
+        "calibration_voices": 20,
+        "held_out_voices": 16,
+        "holdout_evidence_sufficient": false
+      },
+      "background_only": {
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        }
+      },
+      "verified_background": {
+        "train": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 38,
+          "false_wakes_blocked": 16,
+          "recording_groups": 32,
+          "scanned_recordings": 6384,
+          "detector_triggers": 74,
+          "qa_candidates": 68,
+          "scanned_seconds": 86437.02,
+          "qa_reviewed": 68,
+          "verified_false_triggers": 38
+        },
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 19,
+          "false_wakes_blocked": 7,
+          "recording_groups": 18,
+          "scanned_recordings": 2623,
+          "detector_triggers": 38,
+          "qa_candidates": 38,
+          "scanned_seconds": 41751.89,
+          "qa_reviewed": 38,
+          "verified_false_triggers": 19
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 13,
+          "false_wakes_blocked": 2,
+          "recording_groups": 12,
+          "scanned_recordings": 3120,
+          "detector_triggers": 30,
+          "qa_candidates": 30,
+          "scanned_seconds": 43504.04,
+          "qa_reviewed": 30,
+          "verified_false_triggers": 13
+        }
+      },
+      "shared_room_selection": {
+        "genuine_wakes": 36,
+        "genuine_wakes_kept": 36,
+        "false_wakes": 239,
+        "false_wakes_blocked": 42
+      },
+      "detector_and_verifier": {
+        "genuine_clips": 148,
+        "negative_clips": 232,
+        "detector_genuine_wakes": 134,
+        "detector_false_wakes": 134,
+        "genuine_wakes_passed": 133,
+        "false_wakes_passed": 113
+      },
+      "rival_strategy": "room_mined",
+      "used_extra_hard_rooms": true,
+      "pronunciation_source": "rhasspy_kaldi",
+      "cutoff_policy": "genuine_recall_limit"
+    },
+    "scored_windows": {
+      "generated_wake_clean_triggered": 438,
+      "generated_wake_clean_extra": 2,
+      "generated_negative_clean_triggered": 327,
+      "generated_negative_clean_extra": 111,
+      "mined_negative_recorded_extra": 13,
+      "mined_negative_recorded_triggered": 13,
+      "test_room_base_genuine_clips": 148,
+      "generated_wake_room_triggered": 992,
+      "test_room_base_negative_clips": 232,
+      "same_voice_room_pairs": 1620,
+      "test_room_renders": 232,
+      "generated_negative_room_triggered": 995,
+      "train_room_renders": 1236,
+      "other_room_pairs": 167,
+      "validation_room_renders": 319,
+      "extra_calibration_room_renders": 152,
+      "extra_hard_rival_room_renders": 129,
+      "validation_young_child_loud_renders": 32,
+      "test_young_child_loud_renders": 20,
+      "expanded_matched_room_renders": 819,
+      "expanded_matched_room_windows": 925,
+      "piper_room_voices_rendered": 150,
+      "piper_room_room_triggered": 1235,
+      "piper_room_renders": 1950
+    }
+  }
+}
