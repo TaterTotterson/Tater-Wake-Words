@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey cortana",
+  "key": "hey_cortana",
+  "created_at": "2026-12-19T01:43:43.438758+00:00",
+  "updated_at": "2026-12-19T05:53:48.689989+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "hey cortana",
+    "label": "Hey Cortana",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "hey_cortana.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.96,
+      "sliding_window_size": 4,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.96,
+      "wake_sliding_window": 4,
+      "close_miss_threshold": 0.79,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.958746,
+      "false_accepts_per_hour": 0.103408,
+      "ambient_hours": 9.6704,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40360,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.06640625,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-19T01:43:42.963467+00:00"
+    },
+    "model_sha256": "3a51d9f9eea4497f9c0a50d9830b1b3756c25ede858db0ba0552b80d22f8313d",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_cortana",
+    "phrase": "hey cortana",
+    "created_at": "2026-12-19T02:05:04.878446+00:00",
+    "synced_at": "2026-12-19T02:58:56.625590+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_cortana.oww.onnx",
+        "sha256": "932ff3c6f49e4bfd3dd81453f12a83db7d0d7d95eb10d5802796fa8c5586d2ab",
+        "size_bytes": 513528
+      }
+    },
+    "recommended_threshold": 0.99,
+    "recommended_patience": 4,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_cortana",
+        "phrase": "hey cortana",
+        "created_at": "2026-12-19T02:59:05.843532+00:00",
+        "synced_at": "2026-12-19T04:20:56.466755+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_cortana.nww.cnn.onnx",
+        "model_sha256": "e020aff14ad4015c36190684c3a6aeb5ce2cb1436d1fc20e70292dfc6d6bbff8",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.986,
+          "negative_rate": 0.05,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_cortana",
+        "phrase": "hey cortana",
+        "created_at": "2026-12-19T04:21:04.397080+00:00",
+        "synced_at": "2026-12-19T05:53:48.639928+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 3,
+        "quality_summary": {
+          "recall": 0.976,
+          "negative_rate": 0.048,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_cortana.nww.gru.onnx",
+        "model_sha256": "39a3ca1be1534fab305db9ba3569b3ffa52354bf3d936b83b6268bbc36781408",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_cortana.verifier.json",
+    "model_sha256": "87f853d1b82d606d134c902392088f3385bbdea9da68dfb5c78e916f005cc6fd",
+    "model_size_bytes": 13785,
+    "detector_sha256": "3a51d9f9eea4497f9c0a50d9830b1b3756c25ede858db0ba0552b80d22f8313d",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "enforce"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_cortana.boundary.tflite",
+    "model_sha256": "7eb088ef1dde679cb071340cd1e59bfd6a98d76ab825dbbd8416217f8b869c6c",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.5,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.937785,
+      "false_accepts_per_hour": 0.103408,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
