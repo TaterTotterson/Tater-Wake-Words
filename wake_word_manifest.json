@@ -5,12 +5,12 @@
   "catalogs": {
     "micro_wake_word": {
       "label": "microWakeWord",
-      "count": 1039,
+      "count": 1041,
       "url_field": "url"
     },
     "open_wake_word": {
       "label": "openWakeWord",
-      "count": 211,
+      "count": 213,
       "url_field": "bundle_url",
       "requires": [
         "dual_model"
@@ -18,7 +18,7 @@
     },
     "nano_wake_word": {
       "label": "NanoWakeWord",
-      "count": 177,
+      "count": 179,
       "url_field": "bundle_url",
       "requires": [
         "nano_model"
@@ -26,7 +26,7 @@
     },
     "dual_wake_word": {
       "label": "Dual Wake Word",
-      "count": 211,
+      "count": 213,
       "url_field": "bundle_url",
       "requires": [
         "dual_model"
@@ -34,7 +34,7 @@
     },
     "wake_boundary": {
       "label": "Wake Boundary",
-      "count": 132,
+      "count": 134,
       "url_field": "bundle_url",
       "requires": [
         "wake_boundary_available"
@@ -42,7 +42,7 @@
     },
     "wake_word_bundle": {
       "label": "Wake Word Bundle",
-      "count": 211,
+      "count": 213,
       "url_field": "bundle_url"
     }
   },
@@ -100,10 +100,10 @@
     {
       "key": "microWakeWordsV11",
       "label": "microWakeWordsV11",
-      "count": 28
+      "count": 30
     }
   ],
-  "count": 1039,
+  "count": 1041,
   "entries": [
     {
       "id": "microWakeWordsV1:achim",
@@ -32965,6 +32965,90 @@
       "minimum_esphome_version": "2024.7.0"
     },
     {
+      "id": "microWakeWordsV11:hey_raphael",
+      "source": "microWakeWordsV11",
+      "source_label": "microWakeWordsV11",
+      "slug": "hey_raphael",
+      "name": "hey raphael",
+      "label": "Hey Raphael",
+      "path": "microWakeWordsV11/hey_raphael.wake-bundle.json",
+      "url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.wake-bundle.json",
+      "download_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.wake-bundle.json",
+      "dual_model": true,
+      "nano_model": true,
+      "available_engines": [
+        "micro_wake_word",
+        "open_wake_word",
+        "nano_wake_word"
+      ],
+      "supported_detector_modes": [
+        "mww",
+        "oww",
+        "nww",
+        "mww_oww",
+        "mww_nww"
+      ],
+      "bundle_path": "microWakeWordsV11/hey_raphael.wake-bundle.json",
+      "bundle_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.wake-bundle.json",
+      "model_path": "microWakeWordsV11/hey_raphael.tflite",
+      "model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.tflite",
+      "esphome_path": "microWakeWordsV11/hey_raphael.esphome.json",
+      "esphome_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.esphome.json",
+      "openwakeword_model_path": "microWakeWordsV11/hey_raphael.oww.onnx",
+      "openwakeword_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.oww.onnx",
+      "nanowakeword_architectures": [
+        "cnn",
+        "gru"
+      ],
+      "nanowakeword_default_architecture": "gru",
+      "nanowakeword_model_paths": {
+        "cnn": "microWakeWordsV11/hey_raphael.nww.cnn.onnx",
+        "gru": "microWakeWordsV11/hey_raphael.nww.gru.onnx"
+      },
+      "nanowakeword_model_urls": {
+        "cnn": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.nww.cnn.onnx",
+        "gru": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.nww.gru.onnx"
+      },
+      "openwakeword_threshold": 0.99,
+      "openwakeword_patience": 3,
+      "openwakeword_confirmation_threshold": 0.99,
+      "openwakeword_confirmation_patience": 2,
+      "nanowakeword_thresholds": {
+        "cnn": 0.99,
+        "gru": 0.98
+      },
+      "nanowakeword_patience": {
+        "cnn": 2,
+        "gru": 2
+      },
+      "wake_boundary_available": true,
+      "wake_boundary_model_path": "microWakeWordsV11/hey_raphael.boundary.tflite",
+      "wake_boundary_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.boundary.tflite",
+      "wake_boundary_threshold": 0.64,
+      "wake_boundary_search_before_ms": 700,
+      "wake_boundary_search_after_ms": 120,
+      "wake_boundary_endpoint_offset_ms": 0,
+      "wake_verifier_available": true,
+      "wake_verifier_model_path": "microWakeWordsV11/hey_raphael.verifier.json",
+      "wake_verifier_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.verifier.json",
+      "wake_verifier_recommended_mode": "observe",
+      "quality_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/hey_raphael.quality.json",
+      "author": "Tater Totterson",
+      "model_format": "tflite_stream_state_internal_quant",
+      "quantization": "int8",
+      "sample_rate": 16000,
+      "version": 2,
+      "trained_languages": [
+        "en"
+      ],
+      "wake_threshold": 0.96,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.79,
+      "calibration_recall": 0.93772,
+      "calibration_false_accepts_per_hour": 0.206816,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    {
       "id": "microWakeWordsV11:hey_servo",
       "source": "microWakeWordsV11",
       "source_label": "microWakeWordsV11",
@@ -33717,6 +33801,90 @@
       "close_miss_threshold": 0.74,
       "calibration_recall": 0.951629,
       "calibration_false_accepts_per_hour": 0.517041,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    {
+      "id": "microWakeWordsV11:ok_tempest",
+      "source": "microWakeWordsV11",
+      "source_label": "microWakeWordsV11",
+      "slug": "ok_tempest",
+      "name": "Ok Tempest",
+      "label": "Ok Tempest",
+      "path": "microWakeWordsV11/ok_tempest.wake-bundle.json",
+      "url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.wake-bundle.json",
+      "download_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.wake-bundle.json",
+      "dual_model": true,
+      "nano_model": true,
+      "available_engines": [
+        "micro_wake_word",
+        "open_wake_word",
+        "nano_wake_word"
+      ],
+      "supported_detector_modes": [
+        "mww",
+        "oww",
+        "nww",
+        "mww_oww",
+        "mww_nww"
+      ],
+      "bundle_path": "microWakeWordsV11/ok_tempest.wake-bundle.json",
+      "bundle_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.wake-bundle.json",
+      "model_path": "microWakeWordsV11/ok_tempest.tflite",
+      "model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.tflite",
+      "esphome_path": "microWakeWordsV11/ok_tempest.esphome.json",
+      "esphome_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.esphome.json",
+      "openwakeword_model_path": "microWakeWordsV11/ok_tempest.oww.onnx",
+      "openwakeword_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.oww.onnx",
+      "nanowakeword_architectures": [
+        "cnn",
+        "gru"
+      ],
+      "nanowakeword_default_architecture": "gru",
+      "nanowakeword_model_paths": {
+        "cnn": "microWakeWordsV11/ok_tempest.nww.cnn.onnx",
+        "gru": "microWakeWordsV11/ok_tempest.nww.gru.onnx"
+      },
+      "nanowakeword_model_urls": {
+        "cnn": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.nww.cnn.onnx",
+        "gru": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.nww.gru.onnx"
+      },
+      "openwakeword_threshold": 0.99,
+      "openwakeword_patience": 4,
+      "openwakeword_confirmation_threshold": 0.99,
+      "openwakeword_confirmation_patience": 2,
+      "nanowakeword_thresholds": {
+        "cnn": 0.99,
+        "gru": 0.99
+      },
+      "nanowakeword_patience": {
+        "cnn": 3,
+        "gru": 2
+      },
+      "wake_boundary_available": true,
+      "wake_boundary_model_path": "microWakeWordsV11/ok_tempest.boundary.tflite",
+      "wake_boundary_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.boundary.tflite",
+      "wake_boundary_threshold": 0.61,
+      "wake_boundary_search_before_ms": 700,
+      "wake_boundary_search_after_ms": 120,
+      "wake_boundary_endpoint_offset_ms": 0,
+      "wake_verifier_available": true,
+      "wake_verifier_model_path": "microWakeWordsV11/ok_tempest.verifier.json",
+      "wake_verifier_model_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.verifier.json",
+      "wake_verifier_recommended_mode": "enforce",
+      "quality_url": "https://raw.githubusercontent.com/TaterTotterson/Tater-Wake-Words/main/microWakeWordsV11/ok_tempest.quality.json",
+      "author": "Tater Totterson",
+      "model_format": "tflite_stream_state_internal_quant",
+      "quantization": "int8",
+      "sample_rate": 16000,
+      "version": 2,
+      "trained_languages": [
+        "en"
+      ],
+      "wake_threshold": 0.96,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.79,
+      "calibration_recall": 0.92467,
+      "calibration_false_accepts_per_hour": 0.103408,
       "minimum_esphome_version": "2024.7.0"
     },
     {
