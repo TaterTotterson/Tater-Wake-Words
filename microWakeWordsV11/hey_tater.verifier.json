@@ -1,0 +1,699 @@
+{
+  "version": 1,
+  "type": "phone_path_verifier",
+  "wake_word": "hey tater",
+  "language": "en",
+  "detector_sha256": "3bd11944a6ec0e9222d13a62ab8947af8ccbd48818a4e9800a10af17e8280a90",
+  "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+  "sample_rate": 16000,
+  "window_samples": 24000,
+  "detector_policy": {
+    "threshold": 0.96,
+    "sliding_window": 3,
+    "environment": "balanced"
+  },
+  "decoder": [
+    {
+      "target": [
+        [
+          7,
+          5,
+          18,
+          5,
+          3,
+          31
+        ],
+        [
+          7,
+          5,
+          18,
+          5,
+          18,
+          31
+        ]
+      ],
+      "rivals": [
+        [
+          [
+            7,
+            5,
+            18,
+            5,
+            11,
+            31
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            18,
+            35,
+            5,
+            3,
+            31
+          ],
+          [
+            7,
+            5,
+            18,
+            35,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            35,
+            5,
+            18,
+            5,
+            3,
+            31
+          ],
+          [
+            35,
+            5,
+            18,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            3,
+            5,
+            3,
+            30
+          ],
+          [
+            7,
+            5,
+            18,
+            5,
+            18,
+            30
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            16,
+            8,
+            3,
+            31
+          ],
+          [
+            7,
+            5,
+            16,
+            8,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            33,
+            5,
+            3,
+            31
+          ],
+          [
+            7,
+            5,
+            33,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            2,
+            5,
+            10,
+            31
+          ]
+        ],
+        [
+          [
+            3,
+            5,
+            18,
+            5,
+            3,
+            31
+          ],
+          [
+            3,
+            5,
+            18,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            11,
+            5,
+            3,
+            31
+          ],
+          [
+            7,
+            5,
+            11,
+            5,
+            18,
+            31
+          ]
+        ]
+      ],
+      "start_min": 10,
+      "start_max": 39,
+      "end_min": 35,
+      "end_max": 50,
+      "min_frames": 11,
+      "max_frames": 31,
+      "margin_mode": "sat1"
+    },
+    {
+      "target": [
+        [
+          18,
+          5,
+          3,
+          31
+        ],
+        [
+          18,
+          5,
+          18,
+          31
+        ]
+      ],
+      "rivals": [
+        [
+          [
+            18,
+            5,
+            11,
+            31
+          ]
+        ],
+        [
+          [
+            18,
+            35,
+            5,
+            3,
+            31
+          ],
+          [
+            18,
+            35,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            3,
+            5,
+            3,
+            30
+          ],
+          [
+            3,
+            5,
+            18,
+            30
+          ]
+        ],
+        [
+          [
+            16,
+            8,
+            3,
+            31
+          ],
+          [
+            16,
+            8,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            33,
+            5,
+            3,
+            31
+          ],
+          [
+            33,
+            5,
+            18,
+            31
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            10,
+            31
+          ]
+        ],
+        [
+          [
+            11,
+            5,
+            3,
+            31
+          ],
+          [
+            11,
+            5,
+            18,
+            31
+          ]
+        ]
+      ],
+      "start_min": 17,
+      "start_max": 45,
+      "end_min": 35,
+      "end_max": 50,
+      "min_frames": 6,
+      "max_frames": 24,
+      "margin_mode": "sat1"
+    }
+  ],
+  "score_weights": [
+    0.07509383084790676,
+    2.938601887988292,
+    1.0321223240977315,
+    1.8399043575916978,
+    2.1569170506166015,
+    -0.6740948050284088,
+    -0.376664401477775,
+    2.132799949792534,
+    -0.3930987121904186,
+    -0.1250235866052304,
+    2.3020484036994686,
+    0.24537710998007434,
+    -1.7435145477015226,
+    -3.7160909296795435,
+    -0.27470969161280645,
+    1.514228293453056,
+    -2.8256122618465738,
+    5.159597642066549,
+    0.04886609086762852,
+    0.44063318570115423,
+    -0.05485504777811036,
+    -0.0694489431208189,
+    0.16244776773386474,
+    2.0520583919328614,
+    -0.505089111982209,
+    -1.1314160805501194
+  ],
+  "score_bias": -5.152823341575528,
+  "threshold": -2.4412949833876327,
+  "recommended_mode": "observe",
+  "validation": {
+    "threshold_calibration": {
+      "genuine_wakes": 284,
+      "genuine_wakes_kept": 276,
+      "false_wakes": 221,
+      "false_wakes_blocked": 61
+    },
+    "held_out": {
+      "genuine_wakes": 221,
+      "genuine_wakes_kept": 216,
+      "false_wakes": 222,
+      "false_wakes_blocked": 88
+    },
+    "room_noise": {
+      "threshold_calibration": {
+        "genuine_wakes": 185,
+        "genuine_wakes_kept": 177,
+        "false_wakes": 150,
+        "false_wakes_blocked": 35
+      },
+      "held_out": {
+        "genuine_wakes": 121,
+        "genuine_wakes_kept": 116,
+        "false_wakes": 115,
+        "false_wakes_blocked": 39
+      },
+      "fitting_genuine_wakes": 741,
+      "fitting_false_wakes": 1121,
+      "calibration_voices": 86,
+      "held_out_voices": 91,
+      "calibration_backgrounds": 100,
+      "held_out_backgrounds": 71,
+      "independent_rooms": true,
+      "genuine_recall_target": 0.9,
+      "false_block_target": 0.7,
+      "enforce_false_block_minimum": 0.3,
+      "enforcement_checks": {
+        "independent_rooms": true,
+        "calibration": false,
+        "held_out": true,
+        "young_children": true
+      },
+      "calibration_status": "tradeoff",
+      "fit_recipe": "conservative_refit",
+      "sound_alikes": {
+        "selection_genuine_recall_target": 0.95,
+        "selection_block_rate": 0.21827601410934744,
+        "threshold_calibration": {
+          "balanced_block_rate": 0.23679453262786598,
+          "phrases": {
+            "hey data": {
+              "blocked": 0,
+              "triggers": 14,
+              "voices": 4,
+              "rooms": 14,
+              "balanced_block_rate": 0.0
+            },
+            "ray tater": {
+              "blocked": 0,
+              "triggers": 19,
+              "voices": 5,
+              "rooms": 19,
+              "balanced_block_rate": 0.0
+            },
+            "hey hater": {
+              "blocked": 1,
+              "triggers": 17,
+              "voices": 7,
+              "rooms": 17,
+              "balanced_block_rate": 0.07142857142857142
+            },
+            "hey tailor": {
+              "blocked": 2,
+              "triggers": 19,
+              "voices": 6,
+              "rooms": 19,
+              "balanced_block_rate": 0.08333333333333333
+            },
+            "day tater": {
+              "blocked": 1,
+              "triggers": 19,
+              "voices": 10,
+              "rooms": 19,
+              "balanced_block_rate": 0.1
+            },
+            "hey waiter": {
+              "blocked": 3,
+              "triggers": 11,
+              "voices": 4,
+              "rooms": 11,
+              "balanced_block_rate": 0.3125
+            },
+            "hey baker": {
+              "blocked": 6,
+              "triggers": 10,
+              "voices": 5,
+              "rooms": 10,
+              "balanced_block_rate": 0.4666666666666666
+            },
+            "hey later": {
+              "blocked": 5,
+              "triggers": 11,
+              "voices": 6,
+              "rooms": 11,
+              "balanced_block_rate": 0.47222222222222215
+            },
+            "hey gator": {
+              "blocked": 7,
+              "triggers": 13,
+              "voices": 8,
+              "rooms": 13,
+              "balanced_block_rate": 0.625
+            }
+          },
+          "evaluated_phrases": 9
+        },
+        "held_out": {
+          "balanced_block_rate": 0.2758101851851852,
+          "phrases": {
+            "hey tailor": {
+              "blocked": 4,
+              "triggers": 19,
+              "voices": 9,
+              "rooms": 19,
+              "balanced_block_rate": 0.1
+            },
+            "ray tater": {
+              "blocked": 5,
+              "triggers": 13,
+              "voices": 6,
+              "rooms": 12,
+              "balanced_block_rate": 0.1111111111111111
+            },
+            "hey hater": {
+              "blocked": 1,
+              "triggers": 6,
+              "voices": 4,
+              "rooms": 6,
+              "balanced_block_rate": 0.125
+            },
+            "day tater": {
+              "blocked": 1,
+              "triggers": 7,
+              "voices": 7,
+              "rooms": 7,
+              "balanced_block_rate": 0.14285714285714285
+            },
+            "hey later": {
+              "blocked": 1,
+              "triggers": 7,
+              "voices": 3,
+              "rooms": 7,
+              "balanced_block_rate": 0.16666666666666666
+            },
+            "hey data": {
+              "blocked": 2,
+              "triggers": 12,
+              "voices": 7,
+              "rooms": 11,
+              "balanced_block_rate": 0.19047619047619047
+            },
+            "hey waiter": {
+              "blocked": 3,
+              "triggers": 6,
+              "voices": 3,
+              "rooms": 4,
+              "balanced_block_rate": 0.27777777777777773
+            },
+            "hey gator": {
+              "blocked": 2,
+              "triggers": 8,
+              "voices": 5,
+              "rooms": 8,
+              "balanced_block_rate": 0.3
+            },
+            "hey better": {
+              "blocked": 1,
+              "triggers": 3,
+              "voices": 3,
+              "rooms": 3,
+              "balanced_block_rate": 0.3333333333333333
+            }
+          },
+          "evaluated_phrases": 12
+        }
+      },
+      "refit_selection": {
+        "baseline": {
+          "genuine_wakes": 33,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 146,
+          "false_wakes_blocked": 51,
+          "noisier": {
+            "genuine_wakes": 11,
+            "genuine_wakes_kept": 11,
+            "false_wakes": 48,
+            "false_wakes_blocked": 17
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 98,
+            "false_wakes_blocked": 34
+          }
+        },
+        "conservative": {
+          "genuine_wakes": 33,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 146,
+          "false_wakes_blocked": 60,
+          "noisier": {
+            "genuine_wakes": 11,
+            "genuine_wakes_kept": 11,
+            "false_wakes": 48,
+            "false_wakes_blocked": 19
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 98,
+            "false_wakes_blocked": 41
+          }
+        },
+        "paired": {
+          "genuine_wakes": 33,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 146,
+          "false_wakes_blocked": 46,
+          "noisier": {
+            "genuine_wakes": 11,
+            "genuine_wakes_kept": 11,
+            "false_wakes": 48,
+            "false_wakes_blocked": 15
+          },
+          "less_noisy": {
+            "genuine_wakes": 22,
+            "genuine_wakes_kept": 22,
+            "false_wakes": 98,
+            "false_wakes_blocked": 31
+          }
+        }
+      },
+      "young_child_loud": {
+        "snr_db": 6,
+        "threshold_calibration": {
+          "genuine_wakes": 33,
+          "genuine_wakes_kept": 30,
+          "false_wakes": 25,
+          "false_wakes_blocked": 7
+        },
+        "held_out": {
+          "genuine_wakes": 16,
+          "genuine_wakes_kept": 16,
+          "false_wakes": 12,
+          "false_wakes_blocked": 2
+        },
+        "calibration_voices": 24,
+        "held_out_voices": 16,
+        "holdout_evidence_sufficient": false
+      },
+      "background_only": {
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        }
+      },
+      "verified_background": {
+        "train": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 41,
+          "false_wakes_blocked": 13,
+          "recording_groups": 39,
+          "scanned_recordings": 3552,
+          "detector_triggers": 99,
+          "qa_candidates": 96,
+          "scanned_seconds": 48620.29,
+          "qa_reviewed": 96,
+          "verified_false_triggers": 41
+        },
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 20,
+          "false_wakes_blocked": 5,
+          "recording_groups": 19,
+          "scanned_recordings": 2064,
+          "detector_triggers": 48,
+          "qa_candidates": 48,
+          "scanned_seconds": 26962.22,
+          "qa_reviewed": 48,
+          "verified_false_triggers": 20
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 18,
+          "false_wakes_blocked": 7,
+          "recording_groups": 17,
+          "scanned_recordings": 1056,
+          "detector_triggers": 52,
+          "qa_candidates": 48,
+          "scanned_seconds": 16891.08,
+          "qa_reviewed": 48,
+          "verified_false_triggers": 18
+        }
+      },
+      "shared_room_selection": {
+        "genuine_wakes": 33,
+        "genuine_wakes_kept": 33,
+        "false_wakes": 146,
+        "false_wakes_blocked": 60
+      },
+      "detector_and_verifier": {
+        "genuine_clips": 146,
+        "negative_clips": 230,
+        "detector_genuine_wakes": 121,
+        "detector_false_wakes": 115,
+        "genuine_wakes_passed": 116,
+        "false_wakes_passed": 76
+      },
+      "rival_strategy": "room_mined",
+      "used_extra_hard_rooms": true,
+      "pronunciation_source": "espeak",
+      "cutoff_policy": "genuine_recall_limit"
+    },
+    "scored_windows": {
+      "generated_wake_clean_triggered": 437,
+      "generated_wake_clean_extra": 2,
+      "generated_negative_clean_triggered": 289,
+      "generated_negative_clean_extra": 139,
+      "mined_negative_recorded_triggered": 10,
+      "mined_negative_recorded_extra": 19,
+      "test_room_base_genuine_clips": 146,
+      "generated_wake_room_triggered": 929,
+      "test_room_base_negative_clips": 230,
+      "generated_negative_room_triggered": 797,
+      "same_voice_room_pairs": 1625,
+      "test_room_renders": 230,
+      "train_room_renders": 1213,
+      "other_room_pairs": 167,
+      "validation_room_renders": 349,
+      "extra_calibration_room_renders": 172,
+      "extra_hard_rival_room_renders": 103,
+      "validation_young_child_loud_renders": 31,
+      "test_young_child_loud_renders": 22,
+      "expanded_matched_room_renders": 822,
+      "expanded_matched_room_windows": 797,
+      "piper_room_voices_rendered": 150,
+      "piper_room_renders": 1950,
+      "piper_room_room_triggered": 886
+    }
+  }
+}
