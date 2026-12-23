@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "Hallo Haus",
+  "key": "hallo_haus",
+  "created_at": "2026-12-23T07:37:05.949812+00:00",
+  "updated_at": "2026-12-23T15:27:11.471494+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Hallo Haus",
+    "label": "Hallo Haus",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "hallo_haus.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.75,
+      "recall": 0.875706,
+      "false_accepts_per_hour": 0.413632,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40710,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.34375,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-23T07:37:05.269522+00:00"
+    },
+    "model_sha256": "242be365f3740639370a4b6ad5ae0da16f28d64ad91c26442e1192346b495b26",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hallo_haus",
+    "phrase": "Hallo Haus",
+    "created_at": "2026-12-23T08:09:52.666265+00:00",
+    "synced_at": "2026-12-23T10:03:51.014929+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hallo_haus.oww.onnx",
+        "sha256": "7f849f2b3e7f28feaf8f412b0254f77bbcbd27fa7f947f09729d11c6d6caa010",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.87,
+    "recommended_patience": 4,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hallo_haus",
+        "phrase": "Hallo Haus",
+        "created_at": "2026-12-23T10:04:36.968824+00:00",
+        "synced_at": "2026-12-23T12:15:59.967854+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hallo_haus.nww.cnn.onnx",
+        "model_sha256": "2ea91ef3201e012d151455ed5c8491b97962bd2e3e52164c6ae4c4601e0eece6",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.92,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.9,
+          "negative_rate": 0.094,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hallo_haus",
+        "phrase": "Hallo Haus",
+        "created_at": "2026-12-23T12:16:08.278357+00:00",
+        "synced_at": "2026-12-23T15:27:11.422770+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 2,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 3,
+        "quality_summary": {
+          "recall": 0.924,
+          "negative_rate": 0.086,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 2
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hallo_haus.nww.gru.onnx",
+        "model_sha256": "fd17160b856306509e590113dcc4c239b60e2c347c3e92534e4dbf6530921c05",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hallo_haus.verifier.json",
+    "model_sha256": "380781c639a64e7475b238613dc8e7f2ded4796bb53377def43ec3990244ffa9",
+    "model_size_bytes": 12642,
+    "detector_sha256": "242be365f3740639370a4b6ad5ae0da16f28d64ad91c26442e1192346b495b26",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hallo_haus.boundary.tflite",
+    "model_sha256": "e58f3d52b604806391f95e5cef18c6daa032099d37fffd2ebed8bd07afd1edf5",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.6,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.939032,
+      "false_accepts_per_hour": 2.998821,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
