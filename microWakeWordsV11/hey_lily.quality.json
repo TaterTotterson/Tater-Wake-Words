@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "source": "trainer_validation",
+  "bundle_sha256": "2308b6b53cbc66c1cde35f7039be7376167f4ed600f48c2a48d7a577d7135f96",
+  "overall": "Needs attention",
+  "models": [
+    {
+      "id": "micro",
+      "label": "MicroWakeWord",
+      "rating": "Good",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "93.5%"
+        },
+        {
+          "label": "False accepts",
+          "value": "0.93/hr"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.94"
+        },
+        {
+          "label": "Window",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "label": "openWakeWord",
+      "rating": "Low quality",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "84.5%"
+        },
+        {
+          "label": "Real-device false wakes",
+          "value": "0"
+        },
+        {
+          "label": "Generated stress triggers",
+          "value": "5/500 (1.0%)"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.53"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_cnn",
+      "label": "NanoWakeWord CNN",
+      "rating": "Excellent",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "95.8%"
+        },
+        {
+          "label": "False-trigger test",
+          "value": "2.4%"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.98"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_gru",
+      "label": "NanoWakeWord GRU",
+      "rating": "Excellent",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "95.6%"
+        },
+        {
+          "label": "False-trigger test",
+          "value": "1.6%"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.98"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "Wake boundary",
+      "rating": "Needs attention",
+      "metrics": [
+        {
+          "label": "Endpoint recall",
+          "value": "89.2%"
+        },
+        {
+          "label": "False endpoints",
+          "value": "25.85/hr"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.52"
+        }
+      ]
+    },
+    {
+      "id": "wake_verifier",
+      "label": "On-device wake verifier",
+      "rating": "Needs attention",
+      "metrics": [
+        {
+          "label": "Genuine wakes kept",
+          "value": "187 of 207 (90.3%)"
+        },
+        {
+          "label": "False wakes blocked",
+          "value": "78 of 178 (43.8%)"
+        },
+        {
+          "label": "Genuine wakes kept in room mixes",
+          "value": "98 of 111 (88.3%)"
+        },
+        {
+          "label": "False wakes blocked in room mixes",
+          "value": "34 of 90 (37.8%)"
+        },
+        {
+          "label": "Young-child wakes kept in loud room mixes",
+          "value": "17 of 20 (85.0%)"
+        },
+        {
+          "label": "Genuine room wakes passed by both stages",
+          "value": "98 of 142 (69.0%)"
+        },
+        {
+          "label": "False room wakes passed by both stages",
+          "value": "56 of 233 (24.0%)"
+        },
+        {
+          "label": "Room clips used for fitting",
+          "value": "680 genuine · 851 false triggers"
+        },
+        {
+          "label": "Verified continuous-background false wakes blocked",
+          "value": "3 of 6 (50.0%)"
+        },
+        {
+          "label": "Sound-alike blocking across voices and rooms",
+          "value": "33.1%"
+        },
+        {
+          "label": "Genuine-wake retention target",
+          "value": "90.0%"
+        },
+        {
+          "label": "Room false-wake blocking goal",
+          "value": "70.0%"
+        },
+        {
+          "label": "Verifier cutoff",
+          "value": "-0.455"
+        }
+      ]
+    }
+  ]
+}
