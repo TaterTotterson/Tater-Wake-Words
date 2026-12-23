@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "mister kent",
+  "key": "mister_kent",
+  "created_at": "2026-12-22T05:16:08.652639+00:00",
+  "updated_at": "2026-12-22T09:06:26.990088+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "mister kent",
+    "label": "Mister Kent",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "mister_kent.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.98,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.98,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.81,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.9759,
+      "false_accepts_per_hour": 0.0,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 41660,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.01953125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-22T04:53:18.900502+00:00"
+    },
+    "model_sha256": "2e3dd9b59ae55f75a020048c3996bc927b3178fa83403ce585b1a57b441a286d",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "mister_kent",
+    "phrase": "mister kent",
+    "created_at": "2026-12-22T05:37:08.012893+00:00",
+    "synced_at": "2026-12-22T06:27:26.617553+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "mister_kent.oww.onnx",
+        "sha256": "a9fe1d88a793b7b335dbd2993ee3b10408625aa696548ec2d41a978c0cd2c11b",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.97,
+    "recommended_patience": 5,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "mister_kent",
+        "phrase": "mister kent",
+        "created_at": "2026-12-22T06:27:35.583830+00:00",
+        "synced_at": "2026-12-22T07:44:02.738854+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "mister_kent.nww.cnn.onnx",
+        "model_sha256": "7260eafc4d86f455a84946eac56b1b11418850ff95484f3d625f7c98aeb3f4c3",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.984,
+          "negative_rate": 0.03,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "mister_kent",
+        "phrase": "mister kent",
+        "created_at": "2026-12-22T07:44:10.363813+00:00",
+        "synced_at": "2026-12-22T09:06:26.947154+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.982,
+          "negative_rate": 0.016,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "mister_kent.nww.gru.onnx",
+        "model_sha256": "85058e32cfa66fc8210c04f15b71189ce84e169a4a66349c06a22fd8d14bcf0b",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "mister_kent.verifier.json",
+    "model_sha256": "87e07f8bd476c0fcb641c7426bda98d7ddcfd7a163c85ad6b571ff139d729751",
+    "model_size_bytes": 13559,
+    "detector_sha256": "2e3dd9b59ae55f75a020048c3996bc927b3178fa83403ce585b1a57b441a286d",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "mister_kent.boundary.tflite",
+    "model_sha256": "bc557d73cfbfa04b3a6198965188b9bb030ed4e46c5331140a258444588bb33a",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.69,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.96541,
+      "false_accepts_per_hour": 1.344299,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
