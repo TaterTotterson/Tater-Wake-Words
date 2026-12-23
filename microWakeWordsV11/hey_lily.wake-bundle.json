@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey lily",
+  "key": "hey_lily",
+  "created_at": "2026-12-22T18:15:31.460163+00:00",
+  "updated_at": "2026-12-23T02:00:41.594225+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Hey Lily",
+    "label": "Hey Lily",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker.git",
+    "model": "hey_lily.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.94,
+      "sliding_window_size": 5,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.94,
+      "wake_sliding_window": 5,
+      "close_miss_threshold": 0.77,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 2.0,
+      "recall": 0.934652,
+      "false_accepts_per_hour": 0.930677,
+      "ambient_hours": 9.670378,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40430,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.06640625,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-22T17:19:34.815591+00:00"
+    },
+    "model_sha256": "e71b93dd9c25b3c380b2bc0b8abd30c7dd59f7f7ff336c0b109badfcfda8dec9",
+    "model_size_bytes": 137960
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_lily",
+    "phrase": "hey lily",
+    "created_at": "2026-12-22T18:15:39.840530+00:00",
+    "synced_at": "2026-12-22T19:00:11.741180+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_lily.oww.onnx",
+        "sha256": "1695599a047101dfd2eabc956a41c3f62f2b9f4679efe3b96ebb4415eba0867f",
+        "size_bytes": 415225
+      }
+    },
+    "recommended_threshold": 0.53,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.85,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": false,
+    "quality_status": "low_quality"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_lily",
+        "phrase": "hey lily",
+        "created_at": "2026-12-22T19:00:23.810200+00:00",
+        "synced_at": "2026-12-22T22:19:49.377367+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_lily.nww.cnn.onnx",
+        "model_sha256": "aff9a224acfba21dc73d0575326b120fbf2aee256d14dcf32975452d7355fbdc",
+        "model_size_bytes": 1695950,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.958,
+          "negative_rate": 0.024,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_lily",
+        "phrase": "hey lily",
+        "created_at": "2026-12-22T22:20:02.455172+00:00",
+        "synced_at": "2026-12-23T02:00:40.222108+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.956,
+          "negative_rate": 0.016,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_lily.nww.gru.onnx",
+        "model_sha256": "83dce66e6ff1e40a822827f4a6e9bfd6537bc8dcad0e263d134339a502362448",
+        "model_size_bytes": 863535
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_lily.verifier.json",
+    "model_sha256": "99b36288d0ca7d3988c882b5f41210b82475be96b18b6aca8a5628be9246983c",
+    "model_size_bytes": 12524,
+    "detector_sha256": "e71b93dd9c25b3c380b2bc0b8abd30c7dd59f7f7ff336c0b109badfcfda8dec9",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_lily.boundary.tflite",
+    "model_sha256": "3dc9a1f1cde922dc15faae5d1d41e269e13fb936a04ba93fe0009e4da73a07fc",
+    "model_size_bytes": 137960,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.52,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.89206,
+      "false_accepts_per_hour": 25.851906,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
