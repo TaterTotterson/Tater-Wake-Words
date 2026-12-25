@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "Willowwick",
+  "key": "willowwick",
+  "created_at": "2026-12-24T13:48:47.739710+00:00",
+  "updated_at": "2026-12-24T17:32:57.588100+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Willowwick",
+    "label": "Willowwick",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "willowwick.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 4,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 4,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.75,
+      "recall": 0.936944,
+      "false_accepts_per_hour": 0.62045,
+      "ambient_hours": 9.6704,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40440,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.02734375,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-24T13:48:47.258448+00:00"
+    },
+    "model_sha256": "7b91201418fdbd820b20362238744fc66b0dc2e451994330473d757a0d2cfaa5",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "willowwick",
+    "phrase": "Willowwick",
+    "created_at": "2026-12-24T14:12:30.894212+00:00",
+    "synced_at": "2026-12-24T14:58:14.228696+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "willowwick.oww.onnx",
+        "sha256": "242c5b5fc34b79d833620b8d95542cc77f0ef4dd53aa21633e8e97355dc66677",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.5,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "willowwick",
+        "phrase": "Willowwick",
+        "created_at": "2026-12-24T14:58:23.403562+00:00",
+        "synced_at": "2026-12-24T16:12:27.368036+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "willowwick.nww.cnn.onnx",
+        "model_sha256": "e68f5e224e984f13edaff61d5777208cb2edbeaa8527b0592d58aad31ba85e24",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.998,
+          "negative_rate": 0.0,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "willowwick",
+        "phrase": "Willowwick",
+        "created_at": "2026-12-24T16:12:34.983106+00:00",
+        "synced_at": "2026-12-24T17:32:57.543194+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.998,
+          "negative_rate": 0.0,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "willowwick.nww.gru.onnx",
+        "model_sha256": "3286de07191d7a7b26e190123dca1badc8853d2d99fb083e17369732005318ba",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "willowwick.verifier.json",
+    "model_sha256": "e2382ad3030d0b53d838a29eb397fbce64e7f99f4513d9330504d116adcc406e",
+    "model_size_bytes": 9121,
+    "detector_sha256": "7b91201418fdbd820b20362238744fc66b0dc2e451994330473d757a0d2cfaa5",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "willowwick.boundary.tflite",
+    "model_sha256": "3259dd81378153787207f9090f93fb93571ca6355b8f3090720a7a952a3965e1",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.58,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.953759,
+      "false_accepts_per_hour": 3.826082,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
