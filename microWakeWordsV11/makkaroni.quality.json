@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "source": "trainer_validation",
+  "bundle_sha256": "496e75b47213ff1ed70cddc44614a03eb3a858a7294fb964100898f9d5bdf4b1",
+  "overall": "Good",
+  "models": [
+    {
+      "id": "micro",
+      "label": "MicroWakeWord",
+      "rating": "Good",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "94.2%"
+        },
+        {
+          "label": "False accepts",
+          "value": "0.00/hr"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.95"
+        },
+        {
+          "label": "Window",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "label": "openWakeWord",
+      "rating": "Excellent",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "97.5%"
+        },
+        {
+          "label": "Real-device false wakes",
+          "value": "0"
+        },
+        {
+          "label": "Generated stress triggers",
+          "value": "5/500 (1.0%)"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.77"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_cnn",
+      "label": "NanoWakeWord CNN",
+      "rating": "Excellent",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "99.8%"
+        },
+        {
+          "label": "False-trigger test",
+          "value": "0.0%"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.99"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "nano_gru",
+      "label": "NanoWakeWord GRU",
+      "rating": "Excellent",
+      "metrics": [
+        {
+          "label": "Recall",
+          "value": "100.0%"
+        },
+        {
+          "label": "False-trigger test",
+          "value": "0.0%"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.99"
+        },
+        {
+          "label": "Patience",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "Wake boundary",
+      "rating": "Needs attention",
+      "metrics": [
+        {
+          "label": "Endpoint recall",
+          "value": "96.2%"
+        },
+        {
+          "label": "False endpoints",
+          "value": "3.21/hr"
+        },
+        {
+          "label": "Threshold",
+          "value": "0.68"
+        }
+      ]
+    }
+  ]
+}
