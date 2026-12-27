@@ -1,0 +1,546 @@
+{
+  "version": 1,
+  "type": "phone_path_verifier",
+  "wake_word": "hey goku",
+  "language": "en",
+  "detector_sha256": "92a5a6d094852ecc3f6ebaaf7afdc5d78934f90fbbf772a7e3d56b5ded6c36af",
+  "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+  "sample_rate": 16000,
+  "window_samples": 24000,
+  "detector_policy": {
+    "threshold": 0.96,
+    "sliding_window": 3,
+    "environment": "balanced"
+  },
+  "decoder": [
+    {
+      "target": [
+        [
+          7,
+          5,
+          33,
+          14,
+          10,
+          20
+        ]
+      ],
+      "rivals": [
+        [
+          [
+            10,
+            5,
+            15,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            10,
+            5,
+            13,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            7,
+            5,
+            33,
+            14,
+            11,
+            3
+          ]
+        ],
+        [
+          [
+            30,
+            22,
+            5,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            33,
+            35,
+            5,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            18,
+            20,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            33,
+            5,
+            18,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            35,
+            5,
+            33,
+            14,
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            2,
+            5,
+            16,
+            33,
+            14,
+            10,
+            20
+          ]
+        ]
+      ],
+      "start_min": 10,
+      "start_max": 39,
+      "end_min": 35,
+      "end_max": 50,
+      "min_frames": 11,
+      "max_frames": 31,
+      "margin_mode": "sat1"
+    },
+    {
+      "target": [
+        [
+          33,
+          14,
+          10,
+          20
+        ]
+      ],
+      "rivals": [
+        [
+          [
+            33,
+            14,
+            11,
+            3
+          ]
+        ]
+      ],
+      "start_min": 17,
+      "start_max": 45,
+      "end_min": 35,
+      "end_max": 50,
+      "min_frames": 6,
+      "max_frames": 24,
+      "margin_mode": "sat1"
+    }
+  ],
+  "score_weights": [
+    -0.3576820911291875,
+    0.5321758239219088,
+    -1.6963364568234132,
+    4.764204058086008,
+    2.050227030701597,
+    0.6084859948918421,
+    0.8500695134835922,
+    -0.6916221337754302,
+    0.34880886179573845,
+    0.23869884443197656,
+    0.6146987580358965,
+    -0.0010690107743540373,
+    -1.5046412036573211,
+    -0.1448951151750815,
+    0.1652292240326975,
+    0.3706568956083707,
+    0.8287979089736347,
+    1.7846623472566499,
+    -0.805242552187275,
+    0.3706568956083707
+  ],
+  "score_bias": -6.437097079114888,
+  "threshold": -1.4708627146449689,
+  "recommended_mode": "observe",
+  "validation": {
+    "threshold_calibration": {
+      "genuine_wakes": 288,
+      "genuine_wakes_kept": 268,
+      "false_wakes": 208,
+      "false_wakes_blocked": 113
+    },
+    "held_out": {
+      "genuine_wakes": 218,
+      "genuine_wakes_kept": 199,
+      "false_wakes": 210,
+      "false_wakes_blocked": 98
+    },
+    "room_noise": {
+      "threshold_calibration": {
+        "genuine_wakes": 188,
+        "genuine_wakes_kept": 176,
+        "false_wakes": 148,
+        "false_wakes_blocked": 85
+      },
+      "held_out": {
+        "genuine_wakes": 119,
+        "genuine_wakes_kept": 106,
+        "false_wakes": 98,
+        "false_wakes_blocked": 36
+      },
+      "fitting_genuine_wakes": 756,
+      "fitting_false_wakes": 1180,
+      "calibration_voices": 82,
+      "held_out_voices": 87,
+      "calibration_backgrounds": 98,
+      "held_out_backgrounds": 69,
+      "independent_rooms": true,
+      "genuine_recall_target": 0.9,
+      "false_block_target": 0.7,
+      "enforce_false_block_minimum": 0.3,
+      "enforcement_checks": {
+        "independent_rooms": true,
+        "calibration": true,
+        "held_out": false,
+        "young_children": true
+      },
+      "calibration_status": "tradeoff",
+      "fit_recipe": "conservative_refit",
+      "sound_alikes": {
+        "selection_genuine_recall_target": 0.95,
+        "selection_block_rate": 0.29942760942760943,
+        "threshold_calibration": {
+          "balanced_block_rate": 0.6185858585858586,
+          "phrases": {
+            "hey gold": {
+              "blocked": 1,
+              "triggers": 10,
+              "voices": 3,
+              "rooms": 10,
+              "balanced_block_rate": 0.08333333333333333
+            },
+            "day goku": {
+              "blocked": 8,
+              "triggers": 22,
+              "voices": 10,
+              "rooms": 22,
+              "balanced_block_rate": 0.35
+            },
+            "cape goku": {
+              "blocked": 5,
+              "triggers": 11,
+              "voices": 4,
+              "rooms": 11,
+              "balanced_block_rate": 0.5416666666666666
+            },
+            "ray goku": {
+              "blocked": 12,
+              "triggers": 20,
+              "voices": 9,
+              "rooms": 20,
+              "balanced_block_rate": 0.5555555555555556
+            },
+            "two goku": {
+              "blocked": 6,
+              "triggers": 11,
+              "voices": 4,
+              "rooms": 11,
+              "balanced_block_rate": 0.6458333333333333
+            },
+            "gate goku": {
+              "blocked": 9,
+              "triggers": 16,
+              "voices": 5,
+              "rooms": 14,
+              "balanced_block_rate": 0.6666666666666666
+            },
+            "gray goku": {
+              "blocked": 5,
+              "triggers": 7,
+              "voices": 3,
+              "rooms": 7,
+              "balanced_block_rate": 0.7222222222222222
+            },
+            "cane goku": {
+              "blocked": 9,
+              "triggers": 14,
+              "voices": 4,
+              "rooms": 14,
+              "balanced_block_rate": 0.7291666666666666
+            },
+            "away goku": {
+              "blocked": 9,
+              "triggers": 12,
+              "voices": 4,
+              "rooms": 12,
+              "balanced_block_rate": 0.75
+            }
+          },
+          "evaluated_phrases": 11
+        },
+        "held_out": {
+          "balanced_block_rate": 0.3797804232804233,
+          "phrases": {
+            "cape goku": {
+              "blocked": 4,
+              "triggers": 13,
+              "voices": 8,
+              "rooms": 13,
+              "balanced_block_rate": 0.1
+            },
+            "base goku": {
+              "blocked": 3,
+              "triggers": 14,
+              "voices": 9,
+              "rooms": 14,
+              "balanced_block_rate": 0.18518518518518517
+            },
+            "hey gold": {
+              "blocked": 2,
+              "triggers": 9,
+              "voices": 7,
+              "rooms": 8,
+              "balanced_block_rate": 0.21428571428571427
+            },
+            "away goku": {
+              "blocked": 1,
+              "triggers": 6,
+              "voices": 3,
+              "rooms": 5,
+              "balanced_block_rate": 0.3333333333333333
+            },
+            "gray goku": {
+              "blocked": 1,
+              "triggers": 3,
+              "voices": 3,
+              "rooms": 3,
+              "balanced_block_rate": 0.3333333333333333
+            },
+            "day goku": {
+              "blocked": 3,
+              "triggers": 8,
+              "voices": 8,
+              "rooms": 8,
+              "balanced_block_rate": 0.375
+            },
+            "ray goku": {
+              "blocked": 4,
+              "triggers": 10,
+              "voices": 9,
+              "rooms": 10,
+              "balanced_block_rate": 0.3888888888888889
+            },
+            "cane goku": {
+              "blocked": 3,
+              "triggers": 11,
+              "voices": 5,
+              "rooms": 10,
+              "balanced_block_rate": 0.44000000000000006
+            },
+            "gate goku": {
+              "blocked": 4,
+              "triggers": 12,
+              "voices": 6,
+              "rooms": 12,
+              "balanced_block_rate": 0.5277777777777778
+            }
+          },
+          "evaluated_phrases": 10
+        }
+      },
+      "refit_selection": {
+        "baseline": {
+          "genuine_wakes": 34,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 208,
+          "false_wakes_blocked": 67,
+          "noisier": {
+            "genuine_wakes": 13,
+            "genuine_wakes_kept": 12,
+            "false_wakes": 69,
+            "false_wakes_blocked": 25
+          },
+          "less_noisy": {
+            "genuine_wakes": 21,
+            "genuine_wakes_kept": 21,
+            "false_wakes": 139,
+            "false_wakes_blocked": 42
+          }
+        },
+        "conservative": {
+          "genuine_wakes": 34,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 208,
+          "false_wakes_blocked": 74,
+          "noisier": {
+            "genuine_wakes": 13,
+            "genuine_wakes_kept": 12,
+            "false_wakes": 69,
+            "false_wakes_blocked": 26
+          },
+          "less_noisy": {
+            "genuine_wakes": 21,
+            "genuine_wakes_kept": 21,
+            "false_wakes": 139,
+            "false_wakes_blocked": 48
+          }
+        },
+        "paired": {
+          "genuine_wakes": 34,
+          "genuine_wakes_kept": 33,
+          "false_wakes": 208,
+          "false_wakes_blocked": 66,
+          "noisier": {
+            "genuine_wakes": 13,
+            "genuine_wakes_kept": 12,
+            "false_wakes": 69,
+            "false_wakes_blocked": 24
+          },
+          "less_noisy": {
+            "genuine_wakes": 21,
+            "genuine_wakes_kept": 21,
+            "false_wakes": 139,
+            "false_wakes_blocked": 42
+          }
+        }
+      },
+      "young_child_loud": {
+        "snr_db": 6,
+        "threshold_calibration": {
+          "genuine_wakes": 25,
+          "genuine_wakes_kept": 24,
+          "false_wakes": 22,
+          "false_wakes_blocked": 12
+        },
+        "held_out": {
+          "genuine_wakes": 19,
+          "genuine_wakes_kept": 14,
+          "false_wakes": 7,
+          "false_wakes_blocked": 2
+        },
+        "calibration_voices": 19,
+        "held_out_voices": 17,
+        "holdout_evidence_sufficient": false
+      },
+      "background_only": {
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 0,
+          "false_wakes_blocked": 0
+        }
+      },
+      "verified_background": {
+        "train": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 20,
+          "false_wakes_blocked": 7,
+          "recording_groups": 18,
+          "scanned_recordings": 6240,
+          "detector_triggers": 53,
+          "qa_candidates": 53,
+          "scanned_seconds": 86881.14,
+          "qa_reviewed": 53,
+          "verified_false_triggers": 20
+        },
+        "validation": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 11,
+          "false_wakes_blocked": 3,
+          "recording_groups": 11,
+          "scanned_recordings": 2623,
+          "detector_triggers": 27,
+          "qa_candidates": 27,
+          "scanned_seconds": 41751.89,
+          "qa_reviewed": 27,
+          "verified_false_triggers": 11
+        },
+        "test": {
+          "genuine_wakes": 0,
+          "genuine_wakes_kept": 0,
+          "false_wakes": 9,
+          "false_wakes_blocked": 5,
+          "recording_groups": 7,
+          "scanned_recordings": 3744,
+          "detector_triggers": 27,
+          "qa_candidates": 27,
+          "scanned_seconds": 43291.66,
+          "qa_reviewed": 27,
+          "verified_false_triggers": 9
+        }
+      },
+      "shared_room_selection": {
+        "genuine_wakes": 34,
+        "genuine_wakes_kept": 33,
+        "false_wakes": 208,
+        "false_wakes_blocked": 74
+      },
+      "detector_and_verifier": {
+        "genuine_clips": 143,
+        "negative_clips": 232,
+        "detector_genuine_wakes": 119,
+        "detector_false_wakes": 98,
+        "genuine_wakes_passed": 106,
+        "false_wakes_passed": 62
+      },
+      "rival_strategy": "room_mined",
+      "used_extra_hard_rooms": true,
+      "pronunciation_source": "rhasspy_kaldi",
+      "cutoff_policy": "genuine_recall_limit"
+    },
+    "scored_windows": {
+      "generated_wake_clean_triggered": 439,
+      "generated_negative_clean_triggered": 353,
+      "generated_negative_clean_extra": 87,
+      "mined_negative_recorded_extra": 10,
+      "mined_negative_recorded_triggered": 7,
+      "test_room_base_genuine_clips": 143,
+      "generated_wake_room_triggered": 951,
+      "test_room_base_negative_clips": 232,
+      "same_voice_room_pairs": 1583,
+      "test_room_renders": 232,
+      "generated_negative_room_triggered": 818,
+      "train_room_renders": 1234,
+      "validation_room_renders": 315,
+      "other_room_pairs": 198,
+      "extra_calibration_room_renders": 152,
+      "extra_hard_rival_room_renders": 118,
+      "validation_young_child_loud_renders": 33,
+      "test_young_child_loud_renders": 25,
+      "expanded_matched_room_renders": 828,
+      "expanded_matched_room_windows": 830,
+      "piper_room_voices_rendered": 150,
+      "piper_room_renders": 1950,
+      "piper_room_room_triggered": 962
+    }
+  }
+}
