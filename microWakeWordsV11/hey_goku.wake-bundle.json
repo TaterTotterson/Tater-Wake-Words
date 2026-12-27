@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey goku",
+  "key": "hey_goku",
+  "created_at": "2026-12-27T07:59:21.217969+00:00",
+  "updated_at": "2026-12-27T11:51:32.665187+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "hey goku",
+    "label": "Hey Goku",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "hey_goku.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.96,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.96,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.79,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.75,
+      "recall": 0.952864,
+      "false_accepts_per_hour": 0.310224,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40500,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.14453125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-27T07:29:53.292045+00:00"
+    },
+    "model_sha256": "92a5a6d094852ecc3f6ebaaf7afdc5d78934f90fbbf772a7e3d56b5ded6c36af",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_goku",
+    "phrase": "hey goku",
+    "created_at": "2026-12-27T08:21:18.563345+00:00",
+    "synced_at": "2026-12-27T09:11:50.459321+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_goku.oww.onnx",
+        "sha256": "202bae411f9a2316f8f1b6aa64ba1151123dc74fb949ca0a71072b9d00e017a0",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.99,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_goku",
+        "phrase": "hey goku",
+        "created_at": "2026-12-27T09:11:59.367225+00:00",
+        "synced_at": "2026-12-27T10:26:23.184142+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_goku.nww.cnn.onnx",
+        "model_sha256": "5338af5c70ac3295a8b45bbf6bcef25fc19372f2e0e9ebbec28d474498c40017",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.978,
+          "negative_rate": 0.02,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_goku",
+        "phrase": "hey goku",
+        "created_at": "2026-12-27T10:26:30.737151+00:00",
+        "synced_at": "2026-12-27T11:51:32.624303+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.982,
+          "negative_rate": 0.024,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_goku.nww.gru.onnx",
+        "model_sha256": "8f08e0d664cfcdb74eb7e52c5c3ef3cc8059dc88f568647aaea683965fb85d57",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_goku.verifier.json",
+    "model_sha256": "e2e50b003f5e7cc5df3d29c04c8e0539ad5d8f968f594b1320cbebb701bb6a2d",
+    "model_size_bytes": 13894,
+    "detector_sha256": "92a5a6d094852ecc3f6ebaaf7afdc5d78934f90fbbf772a7e3d56b5ded6c36af",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_goku.boundary.tflite",
+    "model_sha256": "7fddfcf09c38ce47a116de2aa42c51a462c62d85a03ec7d7b5193c37d9a8a90f",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.55,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.919654,
+      "false_accepts_per_hour": 0.413631,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
