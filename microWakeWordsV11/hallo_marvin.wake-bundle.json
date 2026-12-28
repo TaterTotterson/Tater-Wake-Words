@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "Hallo Marvin",
+  "key": "hallo_marvin",
+  "created_at": "2026-12-28T02:43:35.473538+00:00",
+  "updated_at": "2026-12-28T16:54:04.740005+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Hallo Marvin",
+    "label": "Hallo Marvin",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "hallo_marvin.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.95,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.95,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.78,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.887824,
+      "false_accepts_per_hour": 0.103408,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40570,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.328125,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-28T12:42:27.996052+00:00"
+    },
+    "model_sha256": "c1f9bfda713475ae3591e83e9b444a66999fad90b7b6c64d034f3d8f2141ce28",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hallo_marvin",
+    "phrase": "Hallo Marvin",
+    "created_at": "2026-12-28T12:56:50.282683+00:00",
+    "synced_at": "2026-12-28T15:06:54.614762+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hallo_marvin.oww.onnx",
+        "sha256": "11c576a64d25163df0e4f6e050ba58a625db58ca3c3185e2955127c9dbc03eb2",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.99,
+    "recommended_patience": 4,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hallo_marvin",
+        "phrase": "Hallo Marvin",
+        "created_at": "2026-12-28T15:07:05.513985+00:00",
+        "synced_at": "2026-12-28T15:39:46.626661+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hallo_marvin.nww.cnn.onnx",
+        "model_sha256": "a7238b2f44755b6f1e4d269f0fb35e3c8ff8a46ed81e4d33f1dd24567e146658",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.92,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.934,
+          "negative_rate": 0.062,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hallo_marvin",
+        "phrase": "Hallo Marvin",
+        "created_at": "2026-12-28T15:39:56.649977+00:00",
+        "synced_at": "2026-12-28T16:54:04.690283+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.96,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.956,
+          "negative_rate": 0.06,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hallo_marvin.nww.gru.onnx",
+        "model_sha256": "29017656148879091f4dd250e0f2564a6487c87ccf4e3c923b7bab1c0eba95e3",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hallo_marvin.verifier.json",
+    "model_sha256": "fb2724fa6e016c09b8769cf9ff6a2d94aaff44a85da2035041e78caa476d1d27",
+    "model_size_bytes": 13179,
+    "detector_sha256": "c1f9bfda713475ae3591e83e9b444a66999fad90b7b6c64d034f3d8f2141ce28",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hallo_marvin.boundary.tflite",
+    "model_sha256": "1c708327a34eb660b368db584525404c09558d2b2135b5f948a494f7b3ba3ccd",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.5,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.906606,
+      "false_accepts_per_hour": 2.068153,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
