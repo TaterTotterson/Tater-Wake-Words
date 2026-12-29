@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "reginald",
+  "key": "reginald",
+  "created_at": "2026-12-29T04:40:21.877456+00:00",
+  "updated_at": "2026-12-29T08:46:18.952271+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "reginald",
+    "label": "Reginald",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-AppleSilicon",
+    "model": "reginald.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.96,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.96,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.79,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.25,
+      "recall": 0.961751,
+      "false_accepts_per_hour": 0.0,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 40550,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.16015625,
+      "near_miss_tracks": 256,
+      "generated_at": "2026-12-29T04:11:59.776535+00:00"
+    },
+    "model_sha256": "b5f4d3394f501539598f42871090e0e0e251e865041d62d1828e30d53a183f32",
+    "model_size_bytes": 137984
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "reginald",
+    "phrase": "reginald",
+    "created_at": "2026-12-29T05:04:35.744891+00:00",
+    "synced_at": "2026-12-29T06:11:08.536349+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "reginald.oww.onnx",
+        "sha256": "3c9054fff8d60926acf50828fd1acef8c574dbda72096dc97482bb73e8b4e7a6",
+        "size_bytes": 415224
+      }
+    },
+    "recommended_threshold": 0.98,
+    "recommended_patience": 4,
+    "recommended_confirmation_threshold": 0.99,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "cnn",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "reginald",
+        "phrase": "reginald",
+        "created_at": "2026-12-29T06:11:17.515131+00:00",
+        "synced_at": "2026-12-29T07:24:57.057989+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "reginald.nww.cnn.onnx",
+        "model_sha256": "a7459482cda80f220af79b80f0231e072dd49c0f4df54b9e34bfa056d0bf5682",
+        "model_size_bytes": 1695949,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.986,
+          "negative_rate": 0.0,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "reginald",
+        "phrase": "reginald",
+        "created_at": "2026-12-29T07:25:04.523384+00:00",
+        "synced_at": "2026-12-29T08:46:18.904896+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.99,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.982,
+          "negative_rate": 0.0,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "reginald.nww.gru.onnx",
+        "model_sha256": "ec0881add7679955e1730a4c9a7c20cf8e81aa67e1c2b13fa4d061ea84c71f14",
+        "model_size_bytes": 863534
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "reginald.verifier.json",
+    "model_sha256": "685d0edbb23b6b94200baaf331d1162c4e32509ea7d3a1bbacbac95f7611138c",
+    "model_size_bytes": 10116,
+    "detector_sha256": "b5f4d3394f501539598f42871090e0e0e251e865041d62d1828e30d53a183f32",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "reginald.boundary.tflite",
+    "model_sha256": "91887e2fa074278d0bd189e22071e2a91da6089c1ddf25fa1456ac1280150df6",
+    "model_size_bytes": 137984,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.64,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.953095,
+      "false_accepts_per_hour": 1.034076,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
