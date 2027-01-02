@@ -1,0 +1,197 @@
+{
+  "schema_version": 4,
+  "type": "tater_wake_word_bundle",
+  "wake_word": "hey honey",
+  "key": "hey_honey",
+  "created_at": "2027-01-01T18:26:40.692533+00:00",
+  "updated_at": "2027-01-02T02:22:44.089717+00:00",
+  "micro_wake_word": {
+    "type": "micro",
+    "wake_word": "Hey Honey",
+    "label": "Hey Honey",
+    "author": "Tater Totterson",
+    "website": "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker.git",
+    "model": "hey_honey.tflite",
+    "trained_languages": [
+      "en"
+    ],
+    "version": 2,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "micro": {
+      "probability_cutoff": 0.94,
+      "sliding_window_size": 3,
+      "feature_step_size": 10,
+      "tensor_arena_size": 30000,
+      "minimum_esphome_version": "2024.7.0"
+    },
+    "tater_native": {
+      "format_version": 1,
+      "wake_threshold": 0.94,
+      "wake_sliding_window": 3,
+      "close_miss_threshold": 0.77,
+      "frontend": {
+        "name": "tflm_microfrontend",
+        "sample_rate": 16000,
+        "feature_duration_ms": 30,
+        "feature_step_ms": 10,
+        "feature_size": 40,
+        "input_feature_frames": 2,
+        "lower_band_limit": 125.0,
+        "upper_band_limit": 7500.0
+      },
+      "recommended_for": [
+        "tater-native-satellite",
+        "voice-pe"
+      ]
+    },
+    "calibration": {
+      "target_false_accepts_per_hour": 0.25,
+      "selected_false_accepts_per_hour_limit": 0.75,
+      "recall": 0.950072,
+      "false_accepts_per_hour": 0.620449,
+      "ambient_hours": 9.670422,
+      "positive_dataset": "validation",
+      "ambient_dataset": "validation_ambient",
+      "positive_tracks": 41600,
+      "ambient_tracks": 4,
+      "near_miss_false_accept_rate": 0.08203125,
+      "near_miss_tracks": 256,
+      "generated_at": "2027-01-01T17:31:11.329639+00:00"
+    },
+    "model_sha256": "3af34bb3e95d72968763f2130d7f78e0cbf9e64999371f94efe1e58519ed474a",
+    "model_size_bytes": 137960
+  },
+  "open_wake_word": {
+    "type": "open_wake_word",
+    "model_name": "hey_honey",
+    "phrase": "hey honey",
+    "created_at": "2027-01-01T18:26:49.684481+00:00",
+    "synced_at": "2027-01-01T19:10:59.296063+00:00",
+    "trainer_revision": "4bfce98b8dc27b197f149243d99621f1c6d75314",
+    "artifacts": {
+      "onnx": {
+        "file": "hey_honey.oww.onnx",
+        "sha256": "1701a477488101b3fa6c4d3719d935f1dcf88054ceffad7dc0a52f6dde597da2",
+        "size_bytes": 415225
+      }
+    },
+    "recommended_threshold": 0.71,
+    "recommended_patience": 2,
+    "recommended_confirmation_threshold": 0.96,
+    "recommended_confirmation_patience": 2,
+    "confirmation_required": true,
+    "quality_evaluated": true,
+    "quality_passed": true,
+    "quality_status": "passed"
+  },
+  "nano_wake_word": {
+    "default_architecture": "gru",
+    "variants": {
+      "cnn": {
+        "type": "nano_wake_word",
+        "name": "hey_honey",
+        "phrase": "hey honey",
+        "created_at": "2027-01-01T19:11:13.499449+00:00",
+        "synced_at": "2027-01-01T22:25:29.266965+00:00",
+        "model_type": "cnn",
+        "architecture": "cnn",
+        "steps": 50000,
+        "layer_size": 32,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "model": "hey_honey.nww.cnn.onnx",
+        "model_sha256": "8a0ac535f47efacec8f8bca3e0124706c5e1f26822369e5962a510f0d840b3cc",
+        "model_size_bytes": 1695950,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.956,
+          "negative_rate": 0.028,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.7,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed"
+      },
+      "gru": {
+        "name": "hey_honey",
+        "phrase": "hey honey",
+        "created_at": "2027-01-01T22:25:42.240320+00:00",
+        "synced_at": "2027-01-02T02:22:42.215046+00:00",
+        "model_type": "gru",
+        "architecture": "gru",
+        "steps": 50000,
+        "layer_size": 128,
+        "hard_negative_samples": 3000,
+        "quality_retries_used": 0,
+        "recommended_threshold": 0.98,
+        "recommended_patience": 2,
+        "quality_summary": {
+          "recall": 0.952,
+          "negative_rate": 0.016,
+          "positive_count": 500,
+          "negative_count": 500,
+          "sample_partition": 0
+        },
+        "validated_existing_candidate": false,
+        "seed": 42,
+        "loss_bias": 0.75,
+        "quality_evaluated": true,
+        "quality_passed": true,
+        "quality_status": "passed",
+        "type": "nano_wake_word",
+        "model": "hey_honey.nww.gru.onnx",
+        "model_sha256": "33cc8648b7bf8f37391731289aceb42e970bf832b9c5bf9acd36b4e770984400",
+        "model_size_bytes": 863535
+      }
+    }
+  },
+  "wake_verifier": {
+    "type": "phone_path_verifier",
+    "version": 1,
+    "model": "hey_honey.verifier.json",
+    "model_sha256": "c587f5774cf132774ac7600d3f051955d49757137b05a622e66cdfe3f3b1c2de",
+    "model_size_bytes": 12138,
+    "detector_sha256": "3af34bb3e95d72968763f2130d7f78e0cbf9e64999371f94efe1e58519ed474a",
+    "acoustic_sha256": "0a0073b52e073fc6791cea572c73fe6bf7e84c450153682ce800fddf277660cc",
+    "recommended_mode": "observe"
+  },
+  "wake_boundary": {
+    "type": "wake_word_end",
+    "model": "hey_honey.boundary.tflite",
+    "model_sha256": "0cb96887f90696873b807444017c11ec2d8d4913aebda05b3df84239711fb756",
+    "model_size_bytes": 137960,
+    "model_format": "tflite_stream_state_internal_quant",
+    "quantization": "int8",
+    "sample_rate": 16000,
+    "threshold": 0.56,
+    "tensor_arena_size": 65536,
+    "frontend": {
+      "name": "tflm_microfrontend",
+      "sample_rate": 16000,
+      "feature_duration_ms": 30,
+      "feature_step_ms": 10,
+      "feature_size": 40,
+      "input_feature_frames": 2,
+      "lower_band_limit": 125.0,
+      "upper_band_limit": 7500.0
+    },
+    "search_before_ms": 700,
+    "search_after_ms": 120,
+    "endpoint_offset_ms": 0,
+    "training_strategy": "endpoint_hard_negative_v1",
+    "quality_summary": {
+      "recall": 0.951971,
+      "false_accepts_per_hour": 20.061079,
+      "ambient_hours": 9.670467,
+      "near_miss_false_accept_rate": null
+    }
+  }
+}
